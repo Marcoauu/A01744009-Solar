@@ -32,9 +32,9 @@ window.plSet=function(el,txt){if(!el)return;cancelAnimationFrame(el._r);el._v=un
 </script>
 <style>
 :root{--blue:#0B3D91;--night:#071F4A;--sky:#2F80ED;--cell:#6FA8FF;--pale:#DCE9FB;--sun:#FFC93C;--orange:#F5A400;--grey:#5B6B86;
---mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--bg:#F4F7FC;--card:#fff;--tx:#071F4A;--mut:#4E5D78;--ln:#D5DEEE;--acc:#1760C2;--alt:#DCE9FB;--sh1:rgba(7,31,74,.05);--sh2:rgba(7,31,74,.12);--ringc:transparent;--hcb:rgba(255,255,255,.5);--tagbg:#DCE9FB;--tagtx:#0B3D91;--wbg:rgba(245,164,0,.14);--onbg:rgba(47,128,237,.12);--sum:#0B3D91;color-scheme:light dark;accent-color:#2F80ED}
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--bg:#F4F7FC;--card:#fff;--tx:#071F4A;--mut:#4E5D78;--ln:#D5DEEE;--acc:#1760C2;--alt:#DCE9FB;--sh1:rgba(7,31,74,.05);--sh2:rgba(7,31,74,.12);--ringc:transparent;--hcb:rgba(255,255,255,.5);--tagbg:#DCE9FB;--tagtx:#0B3D91;--wbg:rgba(245,164,0,.14);--onbg:rgba(47,128,237,.12);--sum:#0B3D91;--wtx:#8A5A00;color-scheme:light dark;accent-color:#2F80ED}
 :root:has(meta[name="color-scheme"][content="dark"]){color-scheme:dark}:root:has(meta[name="color-scheme"][content="light"]){color-scheme:light}
-@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#F4F7FC,#0A1226);--card:light-dark(#fff,#111B36);--tx:light-dark(#071F4A,#EAF1FF);--mut:light-dark(#4E5D78,#A9B8D6);--ln:light-dark(#D5DEEE,#26355E);--acc:light-dark(#1760C2,#6FA8FF);--alt:light-dark(#DCE9FB,#0D1730);--sh1:light-dark(rgba(7,31,74,.05),rgba(255,255,255,.03));--sh2:light-dark(rgba(7,31,74,.12),rgba(0,0,0,.6));--ringc:light-dark(transparent,#26355E);--hcb:light-dark(rgba(255,255,255,.5),#26355E);--tagbg:light-dark(#DCE9FB,#1A2A55);--tagtx:light-dark(#0B3D91,#6FA8FF);--wbg:light-dark(rgba(245,164,0,.14),rgba(245,164,0,.12));--onbg:light-dark(rgba(47,128,237,.12),rgba(47,128,237,.2));--sum:light-dark(#0B3D91,#6FA8FF)}}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#F4F7FC,#0A1226);--card:light-dark(#fff,#111B36);--tx:light-dark(#071F4A,#EAF1FF);--mut:light-dark(#4E5D78,#A9B8D6);--ln:light-dark(#D5DEEE,#26355E);--acc:light-dark(#1760C2,#6FA8FF);--alt:light-dark(#DCE9FB,#0D1730);--sh1:light-dark(rgba(7,31,74,.05),rgba(255,255,255,.03));--sh2:light-dark(rgba(7,31,74,.12),rgba(0,0,0,.6));--ringc:light-dark(transparent,#26355E);--hcb:light-dark(rgba(255,255,255,.5),#26355E);--tagbg:light-dark(#DCE9FB,#1A2A55);--tagtx:light-dark(#0B3D91,#6FA8FF);--wbg:light-dark(rgba(245,164,0,.14),rgba(245,164,0,.12));--onbg:light-dark(rgba(47,128,237,.12),rgba(47,128,237,.2));--sum:light-dark(#0B3D91,#6FA8FF);--wtx:light-dark(#8A5A00,#FFC93C)}}
 ::selection{background:#FFC93C;color:#071F4A}
 
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -208,16 +208,40 @@ details.cset{margin-top:22px}details.cset summary{font-weight:700;color:var(--ac
 .share button:hover{border-color:var(--sky)}
 #bPdf{background:var(--blue);border-color:var(--blue);color:#fff}#bPdf .ico{color:var(--sun)}
 #printSum{display:none}
+@page{size:letter;margin:16mm 16mm 18mm}
 @media print{
+ html,body{background:#fff!important;color-scheme:light}
  body.printing>*:not(#printSum){display:none!important}
- body.printing #printSum{display:block!important;color:#071F4A;font-family:Inter,system-ui,sans-serif;padding:10mm}
- #printSum .pHead{display:flex;justify-content:space-between;border-bottom:3px solid #0B3D91;padding-bottom:8px;font-size:13px}
- #printSum .pHead b{color:#0B3D91;font-size:16px}
- #printSum h1{font-size:30px;margin:18px 0 12px;color:#0B3D91}
- #printSum table{width:100%;border-collapse:collapse;font-size:14px}
- #printSum td{padding:8px;border-bottom:1px solid #D5DEEE}#printSum td:last-child{font-weight:700;text-align:right}
- #printSum p{font-size:13px;line-height:1.5}#printSum .pFine{color:#5B6B86;font-size:11px}
+ body.printing #printSum{display:block!important;color:#071F4A;font:10.5pt/1.5 "IBM Plex Sans",Arial,sans-serif;font-size-adjust:none}
+ #printSum *{color-adjust:exact;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printSum .pH{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:2px solid #071F4A}
+ #printSum .pH span{display:block;font:9pt "IBM Plex Mono",monospace;color:#4E5D78}
+ #printSum .pB{display:block;font-size:15pt;font-weight:700;padding-left:9px;border-left:4px solid #FFC93C;line-height:1.1;margin-bottom:3px}
+ #printSum .pM{text-align:right}
+ #printSum h1{font-size:20pt;line-height:1.15;font-weight:600;letter-spacing:-.01em;margin:14px 0 2px}
+ #printSum .pSub{font:10pt "IBM Plex Mono",monospace;color:#4E5D78;margin:0 0 14px}
+ #printSum .pK{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #C9D3E3;border-left:1px solid #C9D3E3;margin:0 0 6px}
+ #printSum .pK div{padding:8px 10px;border-right:1px solid #C9D3E3;border-bottom:1px solid #C9D3E3}
+ #printSum .pK span{display:block;font-size:8.5pt;color:#4E5D78}
+ #printSum .pK b{font:600 14pt "IBM Plex Mono",monospace}
+ #printSum h2{font-size:12pt;font-weight:600;margin:10px 0 5px;padding-top:6px;border-top:1px solid #C9D3E3;break-after:avoid}
+ #printSum h2 span{font:500 9.5pt "IBM Plex Mono",monospace;color:#1760C2;margin-right:10px}
+ #printSum p{margin:0 0 6px}
+ #printSum table{width:100%;border-collapse:collapse;font-size:9pt;break-inside:avoid;margin:3px 0 6px}
+ #printSum th{text-align:left;font-weight:600;color:#4E5D78;font-size:8.5pt;padding:5px 6px;border-bottom:1.5px solid #071F4A}
+ #printSum td{padding:2.5px 6px;border-bottom:1px solid #DCE3EE;vertical-align:top}
+ #printSum td small{color:#4E5D78;font-size:8pt}
+ #printSum .r{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+ #printSum tfoot td{font-weight:700;border-top:1.5px solid #071F4A;border-bottom:0}
+ #printSum .pc td:first-child{width:70%}
+ #printSum .pn{font-size:9pt;color:#4E5D78}
+ #printSum .pL{margin:0;padding-left:18px;font-size:8.8pt;line-height:1.4}#printSum .pL li{margin-bottom:1px}
+ #printSum .pS{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:14px;break-inside:avoid}
+ #printSum .pS span{display:block;font-size:8.5pt;color:#4E5D78}
+ #printSum .pLn{display:block;width:230px;border-top:1px solid #071F4A;margin-bottom:6px}
+ #printSum .pQ{text-align:right}#printSum .pQ b{font:500 9pt "IBM Plex Mono",monospace}
 }
+
 
 #cCity{font-size:16px;font-weight:600;padding:12px}
 .sunc{margin-top:16px}
@@ -442,6 +466,108 @@ h2{font-weight:600;letter-spacing:-.02em}
 .cta2-b .btn{margin:0;border-radius:6px}
 @media(max-width:720px){.cta2{grid-template-columns:1fr}}
 h2{line-height:1.2}.cta2 h2{max-width:28ch}
+
+/* ===== v10: animación de la celda ===== */
+#cv{display:block;width:100%;height:auto;aspect-ratio:760/440;border-radius:8px;background:#071F4A}
+.fxbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-top:12px}
+.fxr{display:grid;grid-template-columns:repeat(4,auto);gap:0}
+.fxr>div{padding:0 18px 0 0;margin-right:18px;border-right:1px solid var(--ln)}.fxr>div:last-child{border:0;margin:0;padding:0}
+.fxr small{display:block;font-size:11.5px;color:var(--mut)}.fxr b{font:600 18px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.fxr{grid-template-columns:1fr 1fr;gap:10px 0}.fxr>div:nth-child(2){border-right:0}}
+.fxc{display:flex;align-items:center;gap:12px}
+.fxchk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);cursor:pointer}
+.fxbtn{border:1px solid var(--ln);background:var(--card);color:var(--tx);font:600 13.5px/1 "IBM Plex Sans",system-ui,sans-serif;padding:9px 14px;border-radius:6px;cursor:pointer}
+.fxbtn:hover{border-color:var(--sky)}
+.ph i{border-radius:50%}
+
+.fx{grid-template-columns:1fr!important}
+.fx>.card:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start}
+.fx>.card:last-child>.steps{grid-column:2;grid-row:1/span 4;margin-top:0!important}
+.fx>.card:last-child>.fine{grid-column:2}
+@media(max-width:820px){.fx>.card:last-child{grid-template-columns:1fr}.fx>.card:last-child>.steps,.fx>.card:last-child>.fine{grid-column:auto;grid-row:auto}.fx>.card:last-child>.steps{margin-top:18px!important}}
+
+/* ===== v11: cargas, cotización, propuesta ===== */
+[hidden]{display:none!important}
+.ltab-w{overflow-x:auto;margin:0 -4px;position:relative}
+.ltab{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+.ltab th{font-weight:600;color:var(--mut);text-align:left;padding:6px 4px;border-bottom:1px solid var(--ln);font-size:12px}
+.ltab td{padding:4px;border-bottom:1px solid var(--ln)}
+.ltab input{width:100%;min-width:0;border:1px solid transparent;background:transparent;color:var(--tx);font:inherit;padding:6px 6px;border-radius:6px}
+.ltab input:hover{border-color:var(--ln)}.ltab input:focus{border-color:var(--sky);background:var(--bg);outline:none}
+.ltab input[type=number]{font-family:var(--mono);width:64px;text-align:right}
+.ltab td.k,.ltab .r{text-align:right;font-family:var(--mono);white-space:nowrap}
+.ltab tfoot th{color:var(--tx);text-align:left;padding:10px 4px;border:0;font-size:13.5px}.ltab tfoot td{font-weight:700;border:0;padding:10px 4px}
+.ldel{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;border-radius:6px}.ldel:hover{color:#C0392B;background:var(--bg)}
+.lact{display:flex;align-items:center;gap:16px;margin-top:10px}
+.lbtn{border:1px dashed var(--ln);background:none;color:var(--acc);font:600 13.5px/1 "IBM Plex Sans",system-ui,sans-serif;padding:9px 12px;border-radius:6px;cursor:pointer}.lbtn:hover{border-color:var(--sky)}
+.lnk{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+.quo{margin-top:16px}
+.quo-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ln);margin-bottom:20px}
+.quo-h h3{margin:2px 0 0;font-size:20px}
+.quo-h .fine{max-width:46ch}
+.quo-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
+@media(max-width:860px){.quo-g{grid-template-columns:minmax(0,1fr)}}
+.qspec dd{overflow-wrap:anywhere;min-width:0}
+.ql{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.quo-in .inrow{margin-bottom:14px}
+.quo-in select{margin-bottom:10px}
+.qspec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin:0 0 16px;padding:12px 14px;background:var(--bg);border-radius:8px}
+.qspec dt{color:var(--mut)}.qspec dd{margin:0;font-family:var(--mono)}
+.qspec a{color:var(--acc);font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600}
+.qchk{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:-4px 0 4px;cursor:pointer}
+.qinv{font-size:13.5px;margin:0 0 12px;color:var(--mut)}.qinv b{color:var(--tx)}.qinv a{color:var(--acc);font-weight:600}
+.qtab{width:100%;border-collapse:collapse;font-size:14px}
+.qtab th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:8px 6px;border-bottom:1px solid var(--ln)}
+.qtab td{padding:10px 6px;border-bottom:1px solid var(--ln);vertical-align:top}
+.qtab td small{display:block;color:var(--mut);font-size:12px}
+.qtab .r{text-align:right;white-space:nowrap}.qtab td.r{font-family:var(--mono)}
+.qtab tfoot th{color:var(--tx);font-size:15px;padding:12px 6px;border:0}.qtab tfoot td{font:600 20px/1.2 var(--mono);padding:12px 6px;border:0}
+.qkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin:6px 0 12px}
+.qkpi div{padding:12px 14px 12px 0;margin-right:14px;border-right:1px solid var(--ln)}.qkpi div:last-child{border:0;margin:0}
+.qkpi small{display:block;font-size:12px;color:var(--mut)}.qkpi b{font:600 20px/1.3 var(--mono)}
+@media(max-width:520px){.qkpi{grid-template-columns:1fr}.qkpi div{border-right:0;margin:0;border-bottom:1px solid var(--ln)}.qkpi div:last-child{border:0}}
+#vBos{float:right;color:var(--acc);font-family:var(--mono)}
+#calculadora .sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){#calculadora .sim{grid-template-columns:minmax(0,1fr)}}
+.ltab{min-width:440px;table-layout:fixed}
+.ltab th:nth-child(1),.ltab td:nth-child(1){width:auto}
+.ltab th:nth-child(2){width:70px}.ltab th:nth-child(3),.ltab th:nth-child(4){width:56px}
+.ltab input{padding:6px 4px}
+.ltab th:nth-child(5){width:62px}.ltab th:nth-child(6){width:30px}
+.ltab input[type=number]{width:100%}
+.quo-in input[type=range]{width:100%;accent-color:#2F80ED;margin:4px 0 0}
+.qh{margin:-8px 0 14px}.qarr dd{font-family:inherit}
+.qarr{margin-top:4px}.qarr dd .ok{color:var(--acc);font-weight:600}.qarr dd .bad{color:var(--wtx,#8A5A00);font-weight:600}
+.xtra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+@media(max-width:820px){.xtra{grid-template-columns:minmax(0,1fr)}}
+.xh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.xh h3{margin:2px 0 0;font-size:19px}
+.xd{font-size:14px;color:var(--mut);margin:8px 0 0}
+.xc [hidden]{display:none}
+#evB,#batB{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}
+.xc input[type=range]{width:100%;accent-color:#2F80ED;margin:4px 0 0}
+.rv{float:right;color:var(--acc);font-family:var(--mono)}
+.xk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ln);margin:16px 0 14px}
+.xk div{padding:10px 12px 10px 0;border-bottom:1px solid var(--ln)}
+.xk div:nth-child(odd){border-right:1px solid var(--ln);margin-right:12px}
+.xk small{display:block;font-size:12px;color:var(--mut)}.xk b{font:600 17px/1.3 var(--mono)}
+.xin{margin:6px 0 14px}
+.xc .chips{margin-bottom:2px}.xc .chips button{min-height:0;padding:9px 6px!important}
+.sw{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;flex:none;padding-top:4px}
+.sw input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:12px;background:var(--mut);margin:0;cursor:pointer;position:relative;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(7,31,74,.3);transition:transform .2s}
+.sw input:checked{background:#2F80ED}.sw input:checked::after{transform:translateX(18px)}
+.sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.sw input,.sw input::after{transition:none}}
+.vchk{margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}
+.vtab-w{overflow-x:auto}
+.vtab{min-width:560px;font-size:13.5px}.vtab td:first-child{font-weight:600;width:24%}.vtab td{font-family:inherit}
+.vtab .x{color:var(--wtx,#8A5A00)}.vtab .v{color:var(--acc)}
+@media(max-width:600px){.vtab{min-width:0}.vtab thead{display:none}.vtab tr{display:block;padding:10px 0;border-bottom:1px solid var(--ln)}.vtab td{display:block;border:0;padding:2px 0;width:auto!important}.vtab td:nth-child(2)::before{content:"Excel: ";color:var(--mut)}.vtab td:nth-child(3)::before{content:"Página: ";color:var(--mut)}}
+.share button{flex:1 1 auto!important;min-width:0!important}
+@media(max-width:400px){.qtab{font-size:13px}.qtab td,.qtab th{padding-left:4px;padding-right:4px}.qtab td small{font-size:11px}.qtab tfoot td{font-size:17px}}
+.quo-out{min-width:0;overflow-x:auto}
+body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -574,23 +700,40 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 </div></section>
 
 <section id="calculadora"><div class="wrap">
-<h2><span class="sn">02</span>Calculadora con recibo de CFE</h2>
-<p class="lead">Con los kWh de un recibo de CFE estimamos el número de paneles, el espacio en techo y el ahorro.</p>
+<h2><span class="sn">02</span>Dimensionamiento y cotización</h2>
+<p class="lead">Calcula el consumo con un recibo de CFE o con el levantamiento de cargas de un aula, dimensiona el sistema y obtén la inversión y su retorno con módulos reales de SYSCOM.</p>
 <div class="sim">
 <div class="card ctl">
 <p class="stepq"><span>1</span>¿Dónde vives?</p>
 <select id="cCity" aria-label="Estado y ciudad"><option value="0">Aguascalientes — Aguascalientes</option><option value="1">Baja California — Mexicali</option><option value="2">Baja California Sur — La Paz</option><option value="3">Campeche — Campeche</option><option value="4">Chiapas — Tuxtla Gutiérrez</option><option value="5">Chihuahua — Chihuahua</option><option value="6">Ciudad de México — Ciudad de México</option><option value="7">Coahuila — Saltillo</option><option value="8">Colima — Colima</option><option value="9">Durango — Durango</option><option value="10">Guanajuato — Guanajuato</option><option value="11">Guerrero — Chilpancingo</option><option value="12">Hidalgo — Pachuca</option><option value="13">Jalisco — Guadalajara</option><option value="14">Estado de México — Toluca</option><option value="15">Michoacán — Morelia</option><option value="16">Morelos — Cuernavaca</option><option value="17">Nayarit — Tepic</option><option value="18">Nuevo León — Monterrey</option><option value="19">Oaxaca — Oaxaca</option><option value="20">Puebla — Puebla</option><option value="21">Querétaro — Querétaro</option><option value="22">Quintana Roo — Chetumal</option><option value="23">San Luis Potosí — San Luis Potosí</option><option value="24" selected>Sinaloa — Culiacán</option><option value="25">Sonora — Hermosillo</option><option value="26">Tabasco — Villahermosa</option><option value="27">Tamaulipas — Ciudad Victoria</option><option value="28">Tlaxcala — Tlaxcala</option><option value="29">Veracruz — Xalapa</option><option value="30">Yucatán — Mérida</option><option value="31">Zacatecas — Zacatecas</option></select>
 <p class="hint">Usamos la capital de cada estado.</p>
-<p class="stepq"><span>2</span>¿Cuántos kWh consumiste? <button type="button" class="gl" data-g="kwh" popovertarget="gp-kwh" aria-label="¿Qué es kWh?" style="anchor-name:--g-kwh">?</button></p>
+<p class="stepq"><span>2</span>¿Cómo quieres calcular el consumo?</p>
+<div class="chips" id="cMode" role="group" aria-label="Forma de calcular el consumo"><button data-m="rec" class="on" aria-pressed="true">Con un recibo de CFE</button><button data-m="eq" aria-pressed="false">Por equipos (aula)</button></div>
+<div id="mRec">
+<p class="stepq"><span>3</span>¿Cuántos kWh consumiste? <button type="button" class="gl" data-g="kwh" popovertarget="gp-kwh" aria-label="¿Qué es kWh?" style="anchor-name:--g-kwh">?</button></p>
 <div class="inrow"><input id="cK" type="number" min="1" step="1" value="500" inputmode="numeric" aria-label="Consumo en kWh"><span>kWh</span></div>
 <p class="hint">Viene en tu recibo como "Consumo" o "Energía (kWh)".</p>
-<p class="stepq"><span>3</span>¿Cada cuánto te llega el recibo?</p>
+<p class="stepq"><span>4</span>¿Cada cuánto te llega el recibo?</p>
 <div class="chips" id="cPer"><button data-d="60" class="on">Cada 2 meses</button><button data-d="30">Cada mes</button></div>
-<p class="stepq"><span>4</span>¿Cuánto pagaste? <em class="opt">(opcional)</em></p>
+<p class="stepq"><span>5</span>¿Cuánto pagaste? <em class="opt">(opcional)</em></p>
 <div class="inrow"><span>$</span><input id="cM" type="number" min="0" step="1" placeholder="Ej. 1200" inputmode="numeric" aria-label="Monto pagado en pesos"><span>MXN</span></div>
 <p class="hint">Solo se usa para estimar el ahorro.</p>
+</div>
+<div id="mEq" hidden>
+<p class="stepq"><span>3</span>Levantamiento de cargas</p>
+<div class="ltab-w" tabindex="0" role="region" aria-label="Tabla de cargas del aula">
+<table class="ltab"><thead><tr><th scope="col">Equipo</th><th scope="col">W</th><th scope="col">Cant.</th><th scope="col">h/día</th><th scope="col" class="r">kWh/día</th><th scope="col"><span class="sr">Quitar</span></th></tr></thead><tbody id="lBody"></tbody>
+<tfoot><tr><th scope="row" colspan="4">Total en día de uso</th><td class="r num" id="lTot">—</td><td></td></tr></tfoot></table></div>
+<div class="lact"><button type="button" class="lbtn" id="lAdd">+ Agregar equipo</button><button type="button" class="lnk" id="lReset">Restablecer aula típica</button></div>
+<p class="hint">Valores de referencia de un aula típica. Ajústalos con los datos de placa de cada equipo.</p>
+<p class="stepq"><span>4</span>Días de uso por semana</p>
+<div class="chips" id="cDays"><button data-d="5" class="on">5 días</button><button data-d="6">6 días</button><button data-d="7">7 días</button></div>
+<p class="stepq"><span>5</span>Precio promedio del kWh</p>
+<div class="inrow"><span>$</span><input id="cTar" type="number" min="0" step="0.01" placeholder="Ej. 3.50" inputmode="decimal" aria-label="Precio promedio del kilowatt-hora en pesos"><span>MXN/kWh</span></div>
+<p class="hint">Divide el total del recibo entre los kWh consumidos. Solo se usa para el ahorro.</p>
+</div>
 <details class="adv-box cset"><summary>Ajustes (opcional)</summary>
-<label for="cPw">Potencia de cada panel <b id="vPw"></b></label><input id="cPw" type="range" min="300" max="700" step="10" value="550">
+<input type="hidden" id="cPw" value="645">
 <label for="cCov">Parte del consumo a cubrir con sol <b id="vCov"></b></label><input id="cCov" type="range" min="25" max="100" step="5" value="100">
 <label for="cTem" style="margin-top:14px">Temporada del año</label>
 <select id="cTem"><option value="a">Promedio del año</option><option value="p">Primavera</option><option value="v">Verano</option><option value="o">Otoño</option><option value="i">Invierno</option></select>
@@ -618,6 +761,77 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 </div>
 </div>
 </div>
+<div class="xtra">
+<section class="card xc" aria-labelledby="xEvH">
+<div class="xh"><div><span class="klabel">Extra · más consumo</span><h3 id="xEvH">¿Cargas un auto eléctrico?</h3></div><label class="sw"><input type="checkbox" id="evOn" role="switch"><span>Incluir</span></label></div>
+<p class="xd">BYD Dolphin Mini: batería de 30 kWh que se carga en casa con un cargador de pared de 7 kW a 220 V.</p>
+<div id="evB" hidden>
+<label for="evKm" class="ql">Kilómetros al día <b class="rv" id="vKm"></b></label><input id="evKm" type="range" min="10" max="150" step="5" value="40">
+<div class="xk">
+<div><small>Energía extra al día</small><b id="evE">—</b></div>
+<div><small>Carga completa (0 a 100%)</small><b id="evT">—</b></div>
+<div><small>Carga completa pagando a CFE</small><b id="evC">—</b></div>
+<div><small>Carga completa con tus paneles</small><b id="evS">—</b></div>
+</div>
+<label class="qchk"><input type="checkbox" id="evChg" checked> Cotizar el cargador de pared</label>
+<label for="evP" class="ql" style="margin-top:12px">Precio del cargador <span class="opt">(MXN sin IVA)</span></label>
+<div class="inrow xin"><span>$</span><input id="evP" type="number" min="0" step="0.01" inputmode="decimal"><span>MXN</span></div>
+<p class="now" id="evWhy"></p>
+</div>
+</section>
+<section class="card xc" aria-labelledby="xBatH">
+<div class="xh"><div><span class="klabel">Extra · respaldo</span><h3 id="xBatH">¿Agregar baterías?</h3></div><label class="sw"><input type="checkbox" id="batOn" role="switch"><span>Incluir</span></label></div>
+<p class="xd">EPCOM Power Line RES39220K: litio LiFePO4 de 20.07 kWh a 51.2 V. Guarda energía para cuando se va la luz.</p>
+<div id="batB" hidden>
+<label for="batN" class="ql">Número de baterías</label>
+<div class="chips" id="batN" role="group" aria-label="Número de baterías"><button data-n="1" class="on" aria-pressed="true">1</button><button data-n="2" aria-pressed="false">2</button><button data-n="3" aria-pressed="false">3</button></div>
+<div class="xk">
+<div><small>Energía útil (90%)</small><b id="batE">—</b></div>
+<div><small id="batRl">Respaldo</small><b id="batR">—</b></div>
+<div><small>Costo de las baterías</small><b id="batC">—</b></div>
+<div><small>Retorno con baterías</small><b id="batY">—</b></div>
+</div>
+<label for="batP" class="ql">Precio por batería <span class="opt">(MXN sin IVA)</span></label>
+<div class="inrow xin"><span>$</span><input id="batP" type="number" min="0" step="0.01" inputmode="decimal"><span>MXN</span></div>
+<label for="hybP" class="ql">Inversor híbrido de 48 V <span class="opt">(MXN sin IVA)</span></label>
+<div class="inrow xin"><span>$</span><input id="hybP" type="number" min="0" step="0.01" placeholder="Captura tu cotización" inputmode="decimal"><span>MXN</span></div>
+<p class="now" id="batWhy"></p>
+</div>
+</section>
+</div>
+<div class="card quo" id="quo">
+<div class="quo-h"><div><span class="klabel">Cotización</span><h3>Componentes reales de SYSCOM</h3></div><p class="fine" style="margin:0">Fichas técnicas de syscom.mx y precios sin IVA capturados en clase con sesión iniciada (30 nov 2026). SYSCOM vende estos módulos solo por pallet.</p></div>
+<div class="quo-g">
+<div class="quo-in">
+<label for="qPan" class="ql">Módulo solar (venta por pallet)</label>
+<select id="qPan"></select>
+<dl class="qspec" id="qSpec"></dl>
+<label for="qPP" class="ql">Precio del pallet completo <span class="opt">(MXN sin IVA)</span></label>
+<div class="inrow"><span>$</span><input id="qPP" type="number" min="0" step="0.01" placeholder="Captura tu cotización" inputmode="decimal"><span>MXN</span></div>
+<p class="hint qh" id="qPPh"></p>
+<label class="qchk"><input type="checkbox" id="qFull" checked><span>Comprar el pallet completo <span class="mut">(SYSCOM no vende piezas sueltas)</span></span></label>
+<label for="qInv" class="ql" style="margin-top:20px">Inversor</label>
+<select id="qInv"><option value="gw">GROWATT MIN10000TL-X2 · central 10 kW</option><option value="nep">NEP BDM2000240A · microinversor 2.25 kW</option></select>
+<p class="qinv" id="qInvD"></p>
+<label for="qIP" class="ql" id="qIPl">Precio por inversor <span class="opt">(MXN sin IVA)</span></label>
+<div class="inrow"><span>$</span><input id="qIP" type="number" min="0" step="0.01" placeholder="Captura tu cotización" inputmode="decimal"><span>MXN</span></div>
+<p class="hint qh" id="qIPh"></p>
+<dl class="qspec qarr" id="qArr"></dl>
+<label for="qBos" class="ql">Instalación: mano de obra, estructura y cableado <b id="vBos"></b></label><input id="qBos" type="range" min="10" max="60" step="5" value="40">
+<p class="hint">Porcentaje sobre el equipo. 40% es el valor que usamos en clase.</p>
+</div>
+<div class="quo-out">
+<table class="qtab"><caption class="sr">Presupuesto del sistema</caption><thead><tr><th scope="col">Concepto</th><th scope="col" class="r">Cant.</th><th scope="col" class="r">Importe</th></tr></thead>
+<tbody id="qBody"></tbody><tfoot><tr><th scope="row" colspan="2">Inversión total</th><td class="r num" id="qTot">—</td></tr></tfoot></table>
+<div class="qkpi"><div><small>Ahorro anual</small><b id="qAh">—</b></div><div><small>Retorno de inversión</small><b id="qRoi">—</b></div><div><small>Ahorro en 25 años</small><b id="q25">—</b></div></div>
+<p class="now" id="qWhy"></p>
+</div>
+</div>
+<details class="more vchk"><summary>Verificación contra el Excel de clase</summary>
+<p class="fine" style="margin:10px 0 8px">Revisamos el cálculo que hicimos en clase (<em>carros_electricos.xlsx</em>) con las fichas técnicas de SYSCOM. La columna “Esta página” la calcula el mismo código de la cotización.</p>
+<div class="vtab-w" tabindex="0" role="region" aria-label="Comparación con el Excel de clase"><table class="qtab vtab"><thead><tr><th scope="col">Concepto</th><th scope="col">Excel de clase</th><th scope="col">Esta página</th></tr></thead><tbody id="vBody"></tbody></table></div>
+</details>
+</div>
 <div class="card sunc">
 <div class="sunh"><div><span class="klabel">El sol en tu ciudad</span><h3 id="sT" style="margin:2px 0 4px;font-size:20px"></h3><p id="sTx" class="mut" style="margin:0;font-size:14px"></p></div>
 <div class="sunk"><div><small>Promedio del año</small><b id="sAvg"></b></div><div><small>vs. promedio de México</small><b id="sNat"></b></div></div></div>
@@ -626,7 +840,7 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 <details class="more" style="margin-top:12px"><summary>Ver la tabla de las 32 capitales</summary><div style="overflow-x:auto;margin-top:10px" tabindex="0" role="region" aria-label="Tabla de las 32 capitales"><table id="sTab"><thead><tr><th>Estado</th><th>Ciudad</th><th>Primavera</th><th>Verano</th><th>Otoño</th><th>Invierno</th><th>Promedio</th></tr></thead><tbody></tbody></table></div><p class="fine">kWh por día que produce 1 kW de paneles. Fuente: ProfileSolar con datos de NASA POWER.</p></details>
 </div>
 </div></section>
-<div id="printSum" aria-hidden="true"></div>
+
 <div class="mbar" id="mbar" aria-hidden="true"><a class="mb1" href="#calculadora" tabindex="-1">Calcular con mi recibo</a><a class="mb2" href="#simulador" tabindex="-1">Simulador</a></div>
 
 <section id="funciona" class="alt"><div class="wrap">
@@ -634,10 +848,12 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 <p class="lead">El efecto fotovoltaico en cuatro pasos. Selecciona uno para verlo en detalle.</p>
 <div class="fx">
 <div class="card" style="padding:12px">
-<div class="stp" id="stp"><button data-s="0" class="on">Ver todo</button><button data-s="1">1 · Llega el fotón</button><button data-s="2">2 · Se libera el electrón</button><button data-s="3">3 · La unión los separa</button><button data-s="4">4 · Circula la corriente</button></div>
-<canvas id="cv" width="560" height="320" aria-label="Animación: fotones entran a la celda, liberan electrones y estos circulan por un foco"></canvas>
+<div class="stp" id="stp"><button data-s="0" class="on" aria-pressed="true">Ver todo</button><button data-s="1">1 · Llega el fotón</button><button data-s="2">2 · Se libera el electrón</button><button data-s="3">3 · La unión los separa</button><button data-s="4">4 · Circula la corriente</button></div>
+<canvas id="cv" role="img" aria-label="Corte transversal de una celda solar: los fotones se absorben a distinta profundidad, generan pares electrón-hueco, la zona de carga espacial los separa y los electrones recorren el circuito externo hasta la carga."></canvas>
+<div class="fxbar"><div class="fxr" aria-live="off"><div><small>Fotones por segundo</small><b id="fxPh">—</b></div><div><small>Electrones al circuito / s</small><b id="fxEl">—</b></div><div><small>Recombinados (4 s)</small><b id="fxRec">—</b></div><div><small>Eficiencia de colección</small><b id="fxCol">—</b></div></div>
+<div class="fxc"><label class="fxchk"><input type="checkbox" id="fxLab" checked> Nombres</label><button type="button" class="fxbtn" id="fxPause" aria-pressed="false">Pausar</button></div></div>
 <div class="cap" id="cap"></div>
-<div class="ph"><span><i style="background:#FFC93C"></i>Fotón con energía suficiente</span><span><i style="background:#5B6B86"></i>Fotón sin energía suficiente</span><span><i style="background:#6FA8FF"></i>Electrón (−)</span><span><i style="background:#F5A400"></i>Hueco (+)</span></div>
+<div class="ph"><span><i style="background:linear-gradient(90deg,#4FA3FF,#6BD58A,#FF6B5B)"></i>Fotón (color = longitud de onda)</span><span><i style="background:#6B7891"></i>Fotón sin energía suficiente</span><span><i style="background:#8FBFFF"></i>Electrón (−)</span><span><i style="background:#F5A400"></i>Hueco (+)</span><span><i style="background:transparent;border:1.5px solid #FF6B5B"></i>Recombinación (calor)</span></div>
 </div>
 <div class="card">
 <label style="font-weight:700;display:block;margin-bottom:6px" for="lam">Cambia el color de la luz</label><select id="lam">
@@ -767,6 +983,7 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 <div class="card"><p class="advh">Fuentes de datos</p>
 <ol class="src">
 <li><b>Producción solar por ciudad</b><span>ProfileSolar, con datos de NASA POWER. kWh por día por cada kW de paneles, por estación, para las 32 capitales.</span><a href="https://profilesolar.com/countries/MX/" target="_blank" rel="noopener">profilesolar.com</a> · <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">power.larc.nasa.gov</a><em>Consultado el 29 nov 2026</em></li>
+<li><b>Módulos, inversores y baterías</b><span>Catálogo de SYSCOM, con venta de módulos solo por pallet: LEAPTON 730 W (34 piezas), LONGi Hi-MO X10 645 W y 540 W (36) y LEAPTON 620 W (37); inversor GROWATT MIN10000TL-X2, microinversor NEP BDM2000240A y batería EPCOM RES39220K. Precios sin IVA capturados en clase desde syscom.mx.</span><a href="https://www.syscom.mx/products/261478" target="_blank" rel="noopener">syscom.mx</a><em>Consultado el 30 nov 2026</em></li><li><b>Auto eléctrico</b><span>BYD Dolphin Mini: batería de 30.08 kWh, consumo de 10 kWh/100 km (NEDC) y carga en casa a 7 kW.</span><a href="https://www.byd.com/mx/car/dolphin-mini" target="_blank" rel="noopener">byd.com/mx</a><em>Consultado el 30 nov 2026</em></li>
 <li><b>Mediciones propias</b><span>Panel solar en el jardín del Tec Campus Sinaloa, 11 nov 2026, multímetro UNI-T UT136B+, tres posiciones.</span><a href="#mediciones">Ver mediciones</a></li>
 <li><b>Física de la celda</b><span>Silicio: energía mínima de 1.12 eV. Energía del fotón: E = 1240 / λ (eV, λ en nm). Valores típicos de libro de texto.</span></li>
 <li><b>Recibo de luz</b><span>Los kWh y el monto los escribe el usuario desde su recibo de CFE. La página no consulta tarifas en línea.</span></li>
@@ -774,8 +991,11 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 <div class="card" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabla de supuestos"><p class="advh">Supuestos que usa la página</p>
 <table class="supt"><thead><tr><th>Dato</th><th>Valor</th><th>Dónde se usa</th></tr></thead><tbody>
 <tr><td>Pérdidas del sistema</td><td class="num">15% (ajustable)</td><td>Calculadora</td></tr>
-<tr><td>Potencia de cada panel</td><td class="num">550 W (ajustable)</td><td>Calculadora</td></tr>
-<tr><td>Espacio por kW</td><td class="num">≈ 4.8 m²</td><td>Calculadora</td></tr>
+<tr><td>Potencia de cada módulo</td><td class="num">Según el modelo de SYSCOM elegido (540–730 W)</td><td>Calculadora</td></tr>
+<tr><td>Instalación (mano de obra, estructura y cableado)</td><td class="num">40% del equipo, valor de clase (ajustable)</td><td>Cotización</td></tr><tr><td>Cadenas en serie</td><td class="num">Voc ≤ 550 V por cadena; 1 inversor de 10 kW por cada 13 kW de paneles</td><td>Cotización</td></tr><tr><td>Batería</td><td class="num">90% de descarga útil (ficha del fabricante)</td><td>Respaldo</td></tr><tr><td>Auto eléctrico</td><td class="num">10 kWh/100 km y 90% de eficiencia de carga</td><td>Consumo</td></tr>
+<tr><td>IVA</td><td class="num">16% (los precios de SYSCOM se publican sin IVA)</td><td>Cotización</td></tr>
+<tr><td>Cargas del aula</td><td>Valores típicos de referencia (ajustables)</td><td>Calculadora</td></tr>
+<tr><td>Espacio en techo</td><td class="num">Área del módulo × 1.15 (pasillos y separación)</td><td>Calculadora</td></tr>
 <tr><td>Ahorro</td><td>“Hasta”: CFE cobra por escalones y cargos mínimos</td><td>Calculadora</td></tr>
 <tr><td>Celda de silicio</td><td class="num">0.60 V · 3.0 A</td><td>Simulador</td></tr>
 <tr><td>Luz reflejada del suelo</td><td class="num">2%</td><td>Simulador</td></tr>
@@ -829,8 +1049,9 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 <div class="fcol" role="navigation" aria-label="Datos y proyecto"><b>Datos</b><a href="#mediciones">Mediciones</a><a href="#fuentes">Fuentes y supuestos</a><a href="#proyecto">El proyecto</a><a href="https://github.com/Marcoauu/A01744009-Solar" target="_blank" rel="noopener">Repositorio en GitHub</a></div>
 <div class="fcol"><b>Créditos</b><span>Marco Uriarte · A01744009</span><span>TE1020 Análisis de Circuitos Eléctricos</span><span>Tec de Monterrey, Campus Sinaloa</span></div>
 </div>
-<div class="fbot"><span>Noviembre 2026 · Versión 9</span><span>Photon Labs S.A. de C.V. es una empresa ficticia de esta situación-problema.</span></div>
+<div class="fbot"><span>Noviembre 2026 · Versión 12</span><span>Photon Labs S.A. de C.V. es una empresa ficticia de esta situación-problema.</span></div>
 </div></footer>
+<div id="printSum" aria-hidden="true"></div>
 <div id="tip"></div>
 <script>
 (function(){
@@ -846,68 +1067,135 @@ function modelo(Ge,T,p){
 function posAng(k){return k==='perp'?0:k==='abajo'?180:90-(+$('el').value)}
 
 var FX={rate:1,lam:0,ok:true,load:.5,step:0};
-var CAP=['Mira todo el proceso junto. Elige un paso para verlo en cámara lenta.',
-'<b>Paso 1 · Llega el fotón.</b> La luz viaja en paquetes de energía llamados fotones. Los azules llevan más energía que los rojos. La energía de cada uno depende de su color, no de qué tan intensa es la luz.',
-'<b>Paso 2 · Se libera el electrón.</b> El fotón choca con un átomo de silicio y le da su energía a un electrón. Si es suficiente (más de 1.12 eV), el electrón queda libre y deja un hueco (+) donde estaba.',
-'<b>Paso 3 · La unión P–N los separa.</b> En la unión entre las capas hay un campo eléctrico, como una pendiente: los electrones (−) suben a la capa N y los huecos (+) bajan a la capa P. Esa separación de cargas es el <b>voltaje</b>. Sin la unión, el electrón volvería a su hueco y la energía se perdería como calor.',
-'<b>Paso 4 · Circula la corriente.</b> Los electrones acumulados en la capa N buscan regresar a la capa P. El único camino es el cable externo, así que pasan por el foco y le dan energía. Eso es la <b>corriente</b>. Más fotones significan más electrones por segundo, y por lo tanto más corriente.'];
-document.querySelectorAll('#stp button').forEach(function(b){b.onclick=function(){FX.step=+b.dataset.s;document.querySelectorAll('#stp button').forEach(function(x){x.classList.toggle('on',x===b)});$('cap').innerHTML=CAP[FX.step]}});
+var CAP=['Proceso completo en tiempo real. Selecciona un paso para verlo en detalle y en cámara lenta.',
+'<b>Paso 1 · Llega el fotón.</b> La luz llega en paquetes de energía llamados fotones. Su energía depende del color (E = 1240 / λ), no de la intensidad: el azul trae más energía que el rojo, y el infrarrojo lejano no alcanza el mínimo del silicio y atraviesa la celda.',
+'<b>Paso 2 · Se libera el electrón.</b> Al absorberse, el fotón libera un electrón (−) y deja un hueco (+). La luz azul se absorbe cerca de la superficie; la roja y la infrarroja penetran más. Los pares que nacen lejos de la unión pueden recombinarse antes de llegar: su energía se pierde como calor.',
+'<b>Paso 3 · La unión P–N los separa.</b> En la zona de carga espacial hay iones fijos (+ del lado N, − del lado P) que crean un campo eléctrico E. Ese campo empuja los electrones hacia la capa N y los huecos hacia la capa P. Esa separación de cargas produce el <b>voltaje</b>.',
+'<b>Paso 4 · Circula la corriente.</b> Los electrones se recogen en los contactos frontales, recorren el circuito externo, entregan su energía en la carga y vuelven por el contacto trasero, donde se recombinan con los huecos. Más fotones por segundo significan más <b>corriente</b>.'];
+document.querySelectorAll('#stp button').forEach(function(b){b.onclick=function(){FX.step=+b.dataset.s;document.querySelectorAll('#stp button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('cap').innerHTML=CAP[FX.step];if(window.plFxDraw)plFxDraw()}});
 $('cap').innerHTML=CAP[0];
 (function(){
-  var c=$('cv'),x=c.getContext('2d'),W=560,H=320,ph=[],ca=[],ex=[],t=0,acc=0;
-  var top=70,jn=130,bot=250,L=30,Rx=400;
-  var lamCol=function(l){return l===0?'#FFC93C':l<500?'#6FA8FF':l<600?'#7BD88F':l<750?'#FF7A59':'#B07CFF'};
-  function loop(){
-    var sp=FX.step?0.45:1;t++;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    acc+=FX.rate*0.3*(FX.step?0.6:1);while(acc>=1){acc--;var ok=FX.lam===0?Math.random()>0.2:FX.ok;
-      ph.push({x:L+15+Math.random()*(Rx-L-30),y:-10,vy:3.2,ok:ok,d:top+12+Math.random()*(bot-top-24),col:ok?lamCol(FX.lam):'#5B6B86'})}
-    x.clearRect(0,0,W,H);
-    // capas
-    x.fillStyle='#2F80ED';x.fillRect(L,top,Rx-L,jn-top);x.fillStyle='#0B3D91';x.fillRect(L,jn,Rx-L,bot-jn);
-    x.fillStyle='rgba(255,201,60,.25)';x.fillRect(L,jn-6,Rx-L,12);
-    x.fillStyle='#DCE9FB';for(var i=0;i<7;i++)x.fillRect(L+20+i*55,top-6,10,8);x.fillRect(L,bot,Rx-L,8);
-    
-    // circuito y foco
-    x.strokeStyle='#DCE9FB';x.lineWidth=3;x.beginPath();x.moveTo(Rx-20,top-2);x.lineTo(Rx-20,top-30);x.lineTo(500,top-30);x.lineTo(500,140);x.moveTo(500,200);x.lineTo(500,bot+30);x.lineTo(Rx-20,bot+30);x.lineTo(Rx-20,bot+8);x.stroke();
-    var nw=ca.filter(function(q){return q.st>=2}).length,glow=Math.min(1,nw/10)*(0.4+0.6*FX.load);
-    x.fillStyle='rgba(255,201,60,'+(0.15+0.85*glow)+')';x.beginPath();x.arc(500,170,24,0,7);x.fill();
-    if(glow>.05){x.fillStyle='rgba(255,201,60,'+0.25*glow+')';x.beginPath();x.arc(500,170,24+30*glow,0,7);x.fill()}
-    x.strokeStyle='#071F4A';x.lineWidth=2;x.beginPath();x.arc(500,170,24,0,7);x.stroke();
-    x.fillStyle='#DCE9FB';x.font='12px system-ui';x.fillText('Foco',484,215);
-    // fotones
-    for(var i=ph.length-1;i>=0;i--){var p=ph[i];p.y+=reduce?6:p.vy*sp;
-      x.strokeStyle=p.col;x.lineWidth=2;x.beginPath();for(var k=0;k<14;k++){var yy=p.y-k*1.5;x.lineTo(p.x+Math.sin((yy+t*2)/3)*3,yy)}x.stroke();
-      if(p.ok&&p.y>=p.d){ph.splice(i,1);ex.push({x:p.x,y:p.y,r:12,a:1});
-        ca.push({x:p.x,y:p.y,s:'e',st:0});ca.push({x:p.x+4,y:p.y,s:'h',st:0})}
-      else if(p.y>bot+10)ph.splice(i,1)}
-    for(var i=ex.length-1;i>=0;i--){var e=ex[i];e.r+=1.5;e.a-=.06;if(e.a<=0){ex.splice(i,1);continue}x.strokeStyle='rgba(255,255,255,'+e.a+')';x.lineWidth=1.5;x.beginPath();x.arc(e.x,e.y,e.r,0,7);x.stroke()}
-    // cargas
+  var cv=$('cv'),x=cv.getContext('2d'),W=760,H=440,sc=1,CMP=false,FS=1,PS=1;
+  var CX0,CX1,yF=70,yA=78,yN=82,yD0=134,yDm=152,yD1=170,yR=362,yR1=376,busY=58,LX,lampY=222,lampR=20,botY=404,retX,fingers,wire;
+  function geo(c){CMP=c;W=c?560:760;CX0=c?20:170;CX1=c?420:570;LX=c?500:660;retX=c?398:548;FS=c?1.7:1;PS=c?1.35:1;
+    fingers=[];var n=c?7:8,st=(CX1-CX0-50)/(n-1);for(var i=0;i<n;i++)fingers.push(Math.round(CX0+25+i*st));
+    wire=[[0,busY],[LX,busY],[LX,lampY-lampR],[LX,lampY+lampR],[LX,botY],[retX,botY],[retX,yR1]];
+    cv.style.aspectRatio=W+'/'+H}
+  function F(w,z){return w+' '+(z*FS).toFixed(1)+'px "IBM Plex Mono",ui-monospace,monospace'}
+  geo(false);
+  var ph=[],ca=[],fl=[],el=[],acc=0,last=0,paused=false,vis=true,showLab=true,glow=0;
+  var cnt={ph:0,col:0,rec:0,pas:0},hist=[];
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SUN=[[400,.10],[450,.14],[550,.20],[650,.20],[750,.12],[850,.10],[950,.07],[1300,.07]];
+  function pickL(){if(FX.lam)return FX.lam;var r=Math.random(),a=0;for(var i=0;i<SUN.length;i++){a+=SUN[i][1];if(r<=a)return SUN[i][0]}return 650}
+  function col(l){return l<430?'#9B8CFF':l<490?'#4FA3FF':l<570?'#6BD58A':l<600?'#FFD34D':l<700?'#FF6B5B':l<=1107?'#C08CFF':'#6B7891'}
+  function depth(l){var m=l<=400?6:l<=450?14:l<=550?40:l<=650?85:l<=750?140:l<=850?210:300;return -m*Math.log(1-Math.random())}
+  function resize(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(!r.width)return;var c=r.width<480;if(c!==CMP){geo(c);ph=[];ca=[];fl=[];for(var i=0;i<300;i++)update(1);r=cv.getBoundingClientRect()}
+    cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*H/W*dpr);sc=cv.width/W;draw()}
+  function spawn(dt){var sp=FX.step?0.5:1;acc+=FX.rate*0.3*dt*sp;while(acc>=1){acc--;var l=pickL(),xx=CX0+18+Math.random()*(CX1-CX0-36);
+      var p={x:xx-30,y:-20,vx:0.55,vy:3.4,l:l,c:col(l),st:0};
+      if(l>1107)p.yAbs=1e9;else{var d=depth(l);p.yAbs=yN+d}
+      if(Math.random()<0.04)p.refl=true;ph.push(p);cnt.ph++}}
+  function pair(px,py){fl.push({x:px,y:py,r:3,a:1,c:'255,255,255'});var e={k:'e',x:px-3,y:py,st:0,vx:0,vy:0},h={k:'h',x:px+3,y:py,st:0};e.p=h;h.p=e;ca.push(e,h)}
+  function nearestF(xx){var b=fingers[0];fingers.forEach(function(f){if(Math.abs(f-xx)<Math.abs(b-xx))b=f});return b}
+  function update(dt){
+    var sp=FX.step?0.5:1,k=dt*sp;spawn(dt);
+    for(var i=ph.length-1;i>=0;i--){var p=ph[i];p.x+=p.vx*k;p.y+=p.vy*k;
+      if(p.refl&&p.y>=yA){p.vy=-p.vy;p.refl=false;p.out=true;cnt.pas++}
+      if(p.out&&p.y<-30){ph.splice(i,1);continue}
+      if(!p.out&&p.y>=p.yAbs&&p.yAbs<yR){ph.splice(i,1);pair(p.x,p.yAbs);continue}
+      if(p.y>H+20){ph.splice(i,1);if(!p.out)cnt.pas++}}
     for(var i=ca.length-1;i>=0;i--){var q=ca[i];
-      var v=sp;if(q.s==='h'){q.y+=1.2*v;if(q.y>bot-4){ca.splice(i,1);continue}}
-      else{ if(q.st===0){q.y-=1.6*v;if(q.y<top+4){q.st=1}}
-        else if(q.st===1){q.x+=(Rx-20-q.x)*.15*v;q.y-=2*v;if(q.y<top-30){q.st=2;q.y=top-30}}
-        else if(q.st===2){q.x+=2.5*v;if(q.x>=500){q.x=500;q.st=3}}
-        else if(q.st===3){q.y+=2.5*v;if(q.y>=bot+30){q.y=bot+30;q.st=4}}
-        else if(q.st===4){q.x-=2.5*v;if(q.x<=Rx-20){ca.splice(i,1);continue}}}
-      x.fillStyle=q.s==='e'?'#6FA8FF':'#F5A400';x.beginPath();x.arc(q.x,q.y,4.5,0,7);x.fill();
-      x.fillStyle='#071F4A';x.font='bold 9px system-ui';x.fillText(q.s==='e'?'−':'+',q.x-2.6,q.y+3)}
-
-    if(FX.step){x.save();x.fillStyle='rgba(7,31,74,.55)';x.fillRect(0,0,W,H);x.restore();
-      var R0=[[0,0,0,0],[L,0,Rx-L,top+6],[L,top,Rx-L,bot-top],[L,jn-26,Rx-L,52],[Rx-30,top-44,140,bot-top+88]][FX.step];
-      x.strokeStyle='#FFC93C';x.lineWidth=2;x.setLineDash([6,4]);x.strokeRect(R0[0],R0[1],R0[2],R0[3]);x.setLineDash([]);
-      if(FX.step===3){x.fillStyle='#FFC93C';x.font='bold 13px system-ui';for(var k=0;k<5;k++){var ax=L+40+k*70;x.fillText('e⁻ ↑',ax,jn-10);x.fillText('+ ↓',ax+30,jn+20)}}
-      if(FX.step===2){x.fillStyle='#FFC93C';x.font='bold 12px system-ui';x.fillText('fotón → electrón libre + hueco',L+10,bot-30)}
-      if(FX.step===1){x.fillStyle='#FFC93C';x.font='bold 12px system-ui';x.fillText(FX.lam?('E = 1240 / '+FX.lam+' nm = '+(1240/FX.lam).toFixed(2)+' eV'):'Cada color trae una energía distinta',L+10,top-8)}
-      if(FX.step===4){x.fillStyle='#FFC93C';x.font='bold 12px system-ui';x.fillText('I = cargas por segundo',Rx-20,bot+50)}
+      if(q.k==='e'){
+        if(q.st===0){ // en el material
+          if(q.y<yD0){var f=nearestF(q.x);q.x+=(f-q.x)*0.06*k;q.y-=1.2*k;if(q.y<=yF+2){q.st=1;q.x=f;q.y=yF}}
+          else if(q.y<=yD1){q.y-=3.2*k}
+          else{q.y+=(-0.55+(Math.random()-.5)*2.4)*k;q.x+=(Math.random()-.5)*2.2*k;q.x=Math.max(CX0+6,Math.min(CX1-6,q.x));q.y=Math.min(yR-6,q.y);
+            if(Math.random()<0.0032*k*(q.y-yD1)/60){fl.push({x:q.x,y:q.y,r:3,a:1,c:'255,107,91'});cnt.rec++;if(q.p){var hi=ca.indexOf(q.p);if(hi>=0)ca.splice(hi,1);if(hi>=0&&hi<i)i--}ca.splice(i,1);continue}}
+        }else if(q.st===1){q.y-=1.6*k;if(q.y<=busY){q.st=2;q.s=0;q.seg=0;q.y=busY;cnt.col++;q.p=null}}
+        else{ // circuito externo
+          var w0=q.seg===0?[q.x0===undefined?(q.x0=q.x):q.x0,busY]:wire[q.seg];
+          q.s+=3.8*k;var a=q.seg===0?[q.x0,busY]:wire[q.seg],b=wire[q.seg+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+          while(q.s>=L){q.s-=L;q.seg++;if(q.seg>=wire.length-1)break;a=wire[q.seg];b=wire[q.seg+1];L=Math.hypot(b[0]-a[0],b[1]-a[1])}
+          if(q.seg>=wire.length-1){fl.push({x:retX,y:yR1,r:2,a:.8,c:'255,201,60'});ca.splice(i,1);continue}
+          if(q.seg===2)glow=Math.min(1,glow+0.06);
+          var t=q.s/L;q.x=a[0]+(b[0]-a[0])*t;q.y=a[1]+(b[1]-a[1])*t}
+      }else{ // hueco
+        if(q.y<yD0){q.y+=(0.4+(Math.random()-.5)*2)*k;q.x+=(Math.random()-.5)*1.6*k}
+        else if(q.y<=yD1){q.y+=3.2*k}
+        else{q.y+=1.7*k;q.x+=(Math.random()-.5)*0.8*k}
+        if(q.y>=yR-3){if(q.p)q.p.p=null;ca.splice(i,1);continue}}
     }
-    if(ca.length>220)ca.splice(0,ca.length-220);
-    function tag(tx,xx,yy,col){x.font='bold 12px system-ui';var w=x.measureText(tx).width;x.fillStyle='rgba(7,31,74,.85)';x.fillRect(xx-4,yy-13,w+8,18);x.fillStyle=col;x.fillText(tx,xx,yy)}
-    tag('Capa N (−)',Rx-90,top+20,'#fff');tag('Capa P (+)',Rx-90,bot-12,'#fff');tag('Unión P–N',Rx-80,jn+5,'#FFC93C');
-    x.fillStyle='#DCE9FB';x.font='12px system-ui';x.fillText('☀ Luz',L,22);
-    x.fillText('→ e⁻',440,top-36);
-    requestAnimationFrame(loop)}
-  loop();
+    for(var i=fl.length-1;i>=0;i--){var f=fl[i];f.r+=1.2*k;f.a-=0.05*k;if(f.a<=0)fl.splice(i,1)}
+    glow=Math.max(0,glow-0.012*k);
+    if(ca.length>320)ca.splice(0,ca.length-320);
+  }
+  function T(t,xx,yy,o){x.font=(o&&o.f)||F('500',11.5);x.fillStyle=(o&&o.c)||'#A9B8D6';x.textAlign=(o&&o.a)||'left';x.fillText(t,xx,yy)}
+  function draw(){
+    x.setTransform(sc,0,0,sc,0,0);x.clearRect(0,0,W,H);
+    x.fillStyle='#071F4A';x.fillRect(0,0,W,H);
+    // capas
+    var g=x.createLinearGradient(0,yN,0,yD0);g.addColorStop(0,'#3D8EF0');g.addColorStop(1,'#2C74D6');x.fillStyle=g;x.fillRect(CX0,yN,CX1-CX0,yD0-yN);
+    g=x.createLinearGradient(0,yD0,0,yD1);g.addColorStop(0,'#2C74D6');g.addColorStop(.5,'#1E4FA0');g.addColorStop(1,'#123B86');x.fillStyle=g;x.fillRect(CX0,yD0,CX1-CX0,yD1-yD0);
+    x.fillStyle='#0E3580';x.fillRect(CX0,yD1,CX1-CX0,yR-yD1);
+    x.fillStyle='rgba(255,255,255,.05)';for(var yy=yD1+18;yy<yR;yy+=22)for(var xx=CX0+12+((yy/22|0)%2)*11;xx<CX1;xx+=22){x.fillRect(xx,yy,1.5,1.5)}
+    x.fillStyle='#0B2350';x.fillRect(CX0,yA,CX1-CX0,yN-yA);
+    x.fillStyle='#B8C4D6';x.fillRect(CX0,yR,CX1-CX0,yR1-yR);
+    fingers.forEach(function(f){x.fillStyle='#D5DEEA';x.fillRect(f-5,yF,10,yA-yF);x.fillRect(f-1.5,busY,3,yF-busY)});
+    x.strokeStyle='#D5DEEA';x.lineWidth=3;x.beginPath();x.moveTo(fingers[0],busY);x.lineTo(LX,busY);x.lineTo(LX,lampY-lampR);x.moveTo(LX,lampY+lampR);x.lineTo(LX,botY);x.lineTo(retX,botY);x.lineTo(retX,yR1);x.stroke();
+    // límites zona de carga espacial
+    x.setLineDash([4,4]);x.strokeStyle='rgba(255,201,60,.55)';x.lineWidth=1;x.beginPath();x.moveTo(CX0,yD0);x.lineTo(CX1,yD0);x.moveTo(CX0,yD1);x.lineTo(CX1,yD1);x.stroke();x.setLineDash([]);
+    // iones fijos
+    for(var xx=CX0+14;xx<CX1-30;xx+=26){ion(xx,yD0+9,'+');ion(xx+13,yD1-9,'−')}
+    function ion(ix,iy,s){x.strokeStyle='rgba(234,241,255,.35)';x.lineWidth=1;x.beginPath();x.arc(ix,iy,5,0,7);x.stroke();T(s,ix,iy+3.6,{c:'rgba(234,241,255,.6)',a:'center',f:F('600',9/FS*1.2)})}
+    // campo E
+    for(var j=0;j<2;j++){var ax=CX1-22;var ay=yD0+3+j*0;x.strokeStyle='#FFC93C';x.lineWidth=1.6;x.beginPath();x.moveTo(ax,yD0+4);x.lineTo(ax,yD1-6);x.moveTo(ax-4,yD1-11);x.lineTo(ax,yD1-5);x.lineTo(ax+4,yD1-11);x.stroke()}
+    T('E',CX1-12,yDm+4,{c:'#FFC93C',f:F('600',12)});
+    // lámpara (símbolo IEC) y brillo
+    if(glow>0.02){var rg=x.createRadialGradient(LX,lampY,4,LX,lampY,lampR+46*glow);rg.addColorStop(0,'rgba(255,214,90,'+(0.85*glow)+')');rg.addColorStop(1,'rgba(255,201,60,0)');x.fillStyle=rg;x.beginPath();x.arc(LX,lampY,lampR+46*glow,0,7);x.fill()}
+    x.fillStyle='rgba(255,201,60,'+(0.08+0.6*glow)+')';x.beginPath();x.arc(LX,lampY,lampR,0,7);x.fill();
+    x.strokeStyle='#D5DEEA';x.lineWidth=2;x.beginPath();x.arc(LX,lampY,lampR,0,7);var o=lampR*0.707;x.moveTo(LX-o,lampY-o);x.lineTo(LX+o,lampY+o);x.moveTo(LX+o,lampY-o);x.lineTo(LX-o,lampY+o);x.stroke();
+    // fotones
+    ph.forEach(function(p){var n=Math.hypot(p.vx,p.vy),ux=p.vx/n,uy=p.vy/n,nx=-uy,ny=ux;x.strokeStyle=p.c;x.globalAlpha=p.out?0.45:1;x.lineWidth=1.8;x.beginPath();
+      for(var s=0;s<=26;s+=1.5){var off=Math.sin((s+p.y)*0.6)*3.2*(1-s/30);var px=p.x-ux*s+nx*off,py=p.y-uy*s*(p.out?-1:1)+ny*off;s?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.globalAlpha=1});
+    // destellos
+    fl.forEach(function(f){x.strokeStyle='rgba('+f.c+','+f.a+')';x.lineWidth=1.4;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.stroke()});
+    // cargas
+    ca.forEach(function(q){var e=q.k==='e';x.fillStyle=e?'#8FBFFF':'#F5A400';x.beginPath();x.arc(q.x,q.y,4.6*PS,0,7);x.fill();T(e?'−':'+',q.x,q.y+3.3*PS,{c:'#071F4A',a:'center',f:F('700',9*PS/FS)})});
+    // nombres
+    if(showLab&&CMP){[['Emisor N',yN+26],['Zona de carga espacial',yD1-6],['Base P',yD1+34],['Contacto trasero',yR-8]].forEach(function(l){x.font=F('600',11);var w=x.measureText(l[0]).width;x.fillStyle='rgba(7,31,74,.72)';x.fillRect(CX0+6,l[1]-15*FS*0.8,w+12,18*FS);T(l[0],CX0+12,l[1],{c:'#FFFFFF',f:F('600',11)})});T('Carga',LX,lampY+lampR+30,{a:'center',c:'#DCE9FB'})}
+    if(showLab&&!CMP){var Ls=[['Luz incidente',30,null],['Contacto frontal',yF+4,yF+4],['Emisor tipo N',(yN+yD0)/2+4,(yN+yD0)/2],['Zona de carga espacial',yDm+4,yDm],['Base tipo P',(yD1+yR)/2+4,(yD1+yR)/2],['Contacto trasero',yR+11,yR+7]];
+      Ls.forEach(function(l){T(l[0],CX0-14,l[1],{a:'right',c:'#DCE9FB'});if(l[2]!==null){x.strokeStyle='rgba(220,233,251,.45)';x.lineWidth=1;x.beginPath();x.moveTo(CX0-10,l[2]);x.lineTo(CX0+6,l[2]);x.stroke();x.fillStyle='#DCE9FB';x.beginPath();x.arc(CX0+6,l[2],1.8,0,7);x.fill()}});
+      T('Circuito externo',LX-6,busY-10,{a:'right',c:'#DCE9FB'});T('Carga',LX+lampR+10,lampY+4,{c:'#DCE9FB'})}
+    // resaltado por paso
+    if(FX.step){var R=[[0,0,0,0],[CX0-10,0,CX1-CX0+20,yN+8],[CX0-4,yN-2,CX1-CX0+8,yR-yN+4],[CX0-4,yD0-10,CX1-CX0+8,yD1-yD0+20],[CX0-4,busY-14,LX-CX0+lampR+40,botY-busY+26]][FX.step];
+      x.save();x.fillStyle='rgba(4,14,36,.62)';x.beginPath();x.rect(0,0,W,H);x.rect(R[0]+R[2],R[1],-R[2],R[3]);x.fill('evenodd');
+      x.strokeStyle='#FFC93C';x.lineWidth=1.5;x.setLineDash([6,4]);x.strokeRect(R[0],R[1],R[2],R[3]);x.restore();
+      var msg=['',FX.lam?('E = 1240 / '+FX.lam+' nm = '+(1240/FX.lam).toFixed(2)+' eV'+(FX.lam>1107?'  (menor que 1.12 eV)':'')):'Cada color, una energía distinta',
+        'Azul: cerca de la superficie · Rojo e IR: más profundo','Campo E: e⁻ hacia N · huecos hacia P','I = electrones por segundo en el circuito'][FX.step];
+      var my=[0,yN+24,yR-12,yD1+24,botY+24][FX.step];
+      x.font=F('600',12.5);var mw=x.measureText(msg).width;x.fillStyle='rgba(7,31,74,.92)';x.fillRect(CX0,my-15*FS,Math.min(mw+16,W-CX0-4),22*FS);T(msg,CX0+8,my+(FS-1)*6,{c:'#FFC93C',f:F('600',12.5)})}
+    if(paused){x.fillStyle='rgba(7,31,74,.85)';x.fillRect(W-12-80*FS,10,80*FS,24*FS);T('EN PAUSA',W-12,28,{a:'right',c:'#FFC93C',f:F('600',11)})}
+  }
+  window.plFxDraw=draw;
+  function stats(){var now=performance.now();hist.push([now,cnt.ph,cnt.col,cnt.rec]);while(hist.length&&now-hist[0][0]>4000)hist.shift();
+    var a=hist[0],b=hist[hist.length-1],dtS=Math.max(.5,(b[0]-a[0])/1000);
+    var phs=(b[1]-a[1])/dtS,els=(b[2]-a[2])/dtS,rec=b[3]-a[3],coll=b[2]-a[2],tot=coll+rec;
+    $('fxPh').textContent=phs.toFixed(1);$('fxEl').textContent=els.toFixed(1);$('fxRec').textContent=String(rec);
+    $('fxCol').textContent=tot?Math.round(coll/tot*100)+'%':'—'}
+  function frame(t){if(!last)last=t;var dt=Math.min(3,(t-last)/16.67);last=t;if(!paused&&vis){update(dt);draw()}requestAnimationFrame(frame)}
+  $('fxPause').addEventListener('click',function(){paused=!paused;this.setAttribute('aria-pressed',paused);this.textContent=paused?'Reproducir':'Pausar';last=0;draw()});
+  $('fxLab').addEventListener('change',function(){showLab=this.checked;draw()});
+  var started=false;
+  function start(){if(started)return;started=true;
+    if('ResizeObserver' in window)new ResizeObserver(resize).observe(cv);else window.addEventListener('resize',resize);
+    var r0=cv.getBoundingClientRect();if(r0.width&&r0.width<480)geo(true);
+    for(var i=0;i<420;i++)update(1);
+    if(rm){paused=true;$('fxPause').setAttribute('aria-pressed','true');$('fxPause').textContent='Reproducir'}
+    resize();setInterval(function(){if(!paused&&vis)stats()},500);stats();requestAnimationFrame(frame)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;last=0;if(vis)start()},{rootMargin:'300px 0px'}).observe(cv)}else start();
 })();
+
 
 document.querySelectorAll('.qz .card').forEach(function(c){c.querySelectorAll('button').forEach(function(b){b.onclick=function(){c.querySelectorAll('button').forEach(function(x){x.classList.add(x.hasAttribute('data-ok')?'ok':'no')});c.querySelector('.why').style.display='block'}})});
 var modo='perp';
@@ -1038,7 +1326,7 @@ var NAT=CIU.reduce(function(s,d){return s+d.a},0)/CIU.length;
 var per=60,URL_SITIO='https://marcoauu.github.io/A01744009-Solar/';
 var nf=function(x,d){return Number(x).toLocaleString('es-MX',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
 document.querySelectorAll('#cPer button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#cPer button').forEach(function(x){x.classList.toggle('on',x===b)});per=+b.dataset.d;calc()}});
-['cK','cM','cPw','cCov','cTem','cLos','cCity'].forEach(function(i){$(i).addEventListener((i==='cTem'||i==='cCity')?'change':'input',calc)});
+['cK','cM','cCov','cTem','cLos','cCity','cTar'].forEach(function(i){$(i).addEventListener((i==='cTem'||i==='cCity')?'change':'input',calc)});
 var R={};
 var TN={p:'Primavera',v:'Verano',o:'Otoño',i:'Invierno'},ORD=['p','v','o','i'],CUL=CIU.filter(function(d){return d.c==='Culiacán'})[0];
 (function(){var tb=document.querySelector('#sTab tbody');tb.innerHTML=CIU.map(function(d,k){return '<tr data-k="'+k+'"><td>'+d.e+'</td><td>'+d.c+'</td><td class="num">'+d.p.toFixed(2)+'</td><td class="num">'+d.v.toFixed(2)+'</td><td class="num">'+d.o.toFixed(2)+'</td><td class="num">'+d.i.toFixed(2)+'</td><td class="num"><b>'+d.a.toFixed(2)+'</b></td></tr>'}).join('')})();
@@ -1065,45 +1353,224 @@ function sol(ci,tem){
   document.querySelectorAll('#sTab tr[data-k]').forEach(function(tr){tr.classList.toggle('me',CIU[+tr.dataset.k]===ci)});
   CIU.a=ci;
 }
+var MODE='rec',DAYS=5;
+var PANELS=[
+ {id:'lp730',nm:'LEAPTON bifacial TOPCon',sku:'LP210*210M66NB730W (pallet de 34)',w:730,pz:34,voc:49.4,vmp:41.4,isc:18.74,ef:'23.5%',dim:'2384 × 1303 × 33 mm',a:3.106,url:'https://www.syscom.mx/products/261478'},
+ {id:'lg645',nm:'LONGi Hi-MO X10 Explorer',sku:'LR772HVH645M (pallet de 36)',w:645,pz:36,voc:53.8,vmp:44.56,isc:null,ef:'23.9%',dim:'2382 × 1134 × 30 mm',a:2.701,url:'https://www.syscom.mx/products/255479'},
+ {id:'lp620',nm:'LEAPTON bifacial TOPCon Full Black',sku:'LP182*210M66NB620WBLK (pallet de 37)',w:620,pz:37,voc:49.75,vmp:null,isc:null,ef:'—',dim:'—',a:null,url:'https://www.syscom.mx/products/261271'},
+ {id:'lg540',nm:'LONGi Hi-MO X10 Light Design',sku:'LR760HVHL540M (pallet de 36)',w:540,pz:36,voc:44.88,vmp:null,isc:null,ef:'23.9%',dim:'—',a:null,url:'https://www.syscom.mx/products/255488'}];
+/* Precios sin IVA capturados en clase desde syscom.mx (carros_electricos.xlsx) */
+var DEF={lp730:79848.53,gw:13801,bat:53011.59,chg:6800};
+var INV={gw:{nm:'GROWATT MIN10000TL-X2',k:'gw',d:'Inversor central de 10 kW a 220 Vca. 3 MPPT con 1 cadena cada uno, entrada máxima de 600 V y 16 A por MPPT.',url:'https://www.syscom.mx/products/225258'},
+ nep:{nm:'NEP BDM2000240A',k:'micro',d:'Microinversor de 2.25 kW a 220 Vca para hasta 4 módulos de 750 W, con WiFi.',url:'https://www.syscom.mx/products/240134'}};
+var BAT={kwh:20.07,dod:.9,v:51.2},EV={kwh:30.08,kw:7,v:220,c100:10,ef:.9,tarClase:4.067};
+var PRICE={};try{PRICE=JSON.parse(localStorage.getItem('pl-prices')||'{}')}catch(e){}
+function savePr(){try{localStorage.setItem('pl-prices',JSON.stringify(PRICE))}catch(e){}}
+function pr(k){return (k in PRICE)?(+PRICE[k]||0):(DEF[k]||0)}
+function pv(k){return (k in PRICE)?PRICE[k]:(DEF[k]!=null?DEF[k]:'')}
+var AULA=[['Luminaria LED (panel 60 × 60)',40,8,8],['Minisplit 1.5 TR inverter',1400,2,7],['Proyector',250,1,6],['Computadora del docente',150,1,8],['Bocinas',30,1,4],['Cargadores de laptop',65,5,3]];
+var LOADS=AULA.map(function(r){return r.slice()});
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function renderLoads(){var b=$('lBody');b.innerHTML=LOADS.map(function(r,i){return '<tr><td><input type="text" value="'+esc(r[0])+'" data-i="'+i+'" data-k="0" aria-label="Equipo '+(i+1)+'"></td><td><input type="number" min="0" step="1" value="'+r[1]+'" data-i="'+i+'" data-k="1" aria-label="Potencia en watts, equipo '+(i+1)+'"></td><td><input type="number" min="0" step="1" value="'+r[2]+'" data-i="'+i+'" data-k="2" aria-label="Cantidad, equipo '+(i+1)+'"></td><td><input type="number" min="0" max="24" step="0.5" value="'+r[3]+'" data-i="'+i+'" data-k="3" aria-label="Horas por día, equipo '+(i+1)+'"></td><td class="k" id="lk'+i+'"></td><td><button type="button" class="ldel" data-del="'+i+'" aria-label="Quitar '+esc(r[0])+'">×</button></td></tr>'}).join('');loadTot()}
+function loadKwh(){return LOADS.reduce(function(s,r){return s+(+r[1]||0)*(+r[2]||0)*(+r[3]||0)/1000},0)}
+function loadTot(){LOADS.forEach(function(r,i){var c=$('lk'+i);if(c)c.textContent=nf((+r[1]||0)*(+r[2]||0)*(+r[3]||0)/1000,2)});$('lTot').textContent=nf(loadKwh(),2)+' kWh'}
+$('lBody').addEventListener('input',function(e){var t=e.target;if(!t.dataset.k)return;var i=+t.dataset.i,k=+t.dataset.k;LOADS[i][k]=k?Math.max(0,+t.value||0):t.value;loadTot();calc()});
+$('lBody').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;LOADS.splice(+b.dataset.del,1);renderLoads();calc();var f=$('lBody').querySelector('input');(f||$('lAdd')).focus()});
+$('lAdd').onclick=function(){LOADS.push(['Nuevo equipo',100,1,4]);renderLoads();calc();var ins=$('lBody').querySelectorAll('tr:last-child input');ins[0].focus();ins[0].select()};
+$('lReset').onclick=function(){LOADS=AULA.map(function(r){return r.slice()});renderLoads();calc()};
+function setMode(m){MODE=m;document.querySelectorAll('#cMode button').forEach(function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('mRec').hidden=m!=='rec';$('mEq').hidden=m!=='eq';calc();window.plStick&&setTimeout(plStick,30)}
+document.querySelectorAll('#cMode button').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
+document.querySelectorAll('#cDays button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#cDays button').forEach(function(x){x.classList.toggle('on',x===b)});DAYS=+b.dataset.d;calc()}});
+$('qPan').innerHTML=PANELS.map(function(p,i){return '<option value="'+i+'">'+p.nm+' · '+p.w+' W'+'</option>'}).join('');
+function curP(){return PANELS[+$('qPan').value]}
+function invK(){return $('qInv').value}
+function hintPr(el,k,txt){var h=$(el);if(!DEF[k]){h.textContent=txt||'';h.hidden=!txt;return}h.hidden=false;
+  h.innerHTML='Precio de SYSCOM capturado en clase: <b class="num">$'+nf(DEF[k],2)+'</b>'+(+pv(k)!==DEF[k]?' · <button type="button" class="lnk" data-rp="'+k+'">Usar este precio</button>':'')}
+function syncPanel(){var p=curP();$('cPw').value=p.w;$('qPP').value=pv(p.id);hintPr('qPPh',p.id,'Captura el precio del pallet desde tu cotización de SYSCOM.');
+  $('qSpec').innerHTML='<dt>Modelo</dt><dd>'+p.sku+'</dd><dt>Potencia</dt><dd>'+p.w+' W</dd><dt>Voc</dt><dd>'+p.voc+' V</dd>'+(p.vmp?'<dt>Vmp · Imp</dt><dd>'+p.vmp+' V · '+nf(p.w/p.vmp,2)+' A</dd>':'')+(p.isc?'<dt>Isc</dt><dd>'+p.isc+' A</dd>':'')+(p.ef!=='—'?'<dt>Eficiencia</dt><dd>'+p.ef+'</dd>':'')+(p.dim!=='—'?'<dt>Medidas</dt><dd>'+p.dim+'</dd>':'')+'<dt>Venta</dt><dd>Pallet de '+p.pz+' piezas</dd><dt>Ficha</dt><dd><a href="'+p.url+'" target="_blank" rel="noopener">Ver en SYSCOM</a></dd>'}
+function syncInv(){var I=INV[invK()];$('qInvD').innerHTML=I.d+' <a href="'+I.url+'" target="_blank" rel="noopener">Ver en SYSCOM</a>';
+  $('qIPl').firstChild.textContent=(invK()==='gw'?'Precio por inversor ':'Precio por microinversor ');$('qIP').value=pv(I.k);hintPr('qIPh',I.k,'Captura el precio desde tu cotización de SYSCOM.')}
+$('qPan').addEventListener('change',function(){syncPanel();calc()});
+$('qInv').addEventListener('change',function(){syncInv();calc()});
+function bindPr(id,key,hint){$(id).addEventListener('input',function(){PRICE[typeof key==='function'?key():key]=this.value;savePr();if(hint)hint();calc()})}
+bindPr('qPP',function(){return curP().id},function(){hintPr('qPPh',curP().id)});
+bindPr('qIP',function(){return INV[invK()].k},function(){hintPr('qIPh',INV[invK()].k)});
+bindPr('batP','bat');bindPr('hybP','hyb');bindPr('evP','chg');
+document.addEventListener('click',function(e){var b=e.target.closest('[data-rp]');if(!b)return;delete PRICE[b.dataset.rp];savePr();syncPanel();syncInv();syncX();calc()});
+function syncX(){$('batP').value=pv('bat');$('hybP').value=pv('hyb');$('evP').value=pv('chg')}
+var BATN=1;
+document.querySelectorAll('#batN button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#batN button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});BATN=+b.dataset.n;calc()}});
+$('evOn').addEventListener('change',function(){$('evB').hidden=!this.checked;calc()});
+$('batOn').addEventListener('change',function(){$('batB').hidden=!this.checked;calc()});
+['evKm'].forEach(function(i){$(i).addEventListener('input',calc)});$('evChg').addEventListener('change',calc);
+['qBos','qFull'].forEach(function(i){$(i).addEventListener(i==='qFull'?'change':'input',calc)});
+function money(x){return '$'+nf(x,0)}
+function money2(x){return '$'+nf(x,2)}
+/* Arreglo eléctrico: cuántos módulos van en serie (cadena) por inversor */
+function arreglo(P,n,k){
+  if(k!=='gw')return {k:k,nInv:Math.ceil(n/4)};
+  var ms=Math.floor(550/P.voc),kw=n*P.w/1000,nInv=Math.max(1,Math.ceil(kw/13),Math.ceil(n/(3*ms)));
+  var S=Math.max(nInv,Math.ceil(n/ms)),kMax=Math.ceil(n/S),kMin=Math.floor(n/S),a=n-S*kMin;
+  var vmp=P.vmp||P.voc*.83,imp=P.vmp?P.w/P.vmp:null;
+  return {k:k,ms:ms,nInv:nInv,S:S,kMax:kMax,kMin:kMin,a:a,vocS:kMax*P.voc,vmpS:kMin*vmp,vmpE:!P.vmp,one:n*P.voc,imp:imp,lowV:kMin*vmp<80,
+    txt:(kMax===kMin?S+' cadena'+(S>1?'s':'')+' de '+kMax+' módulo'+(kMax>1?'s':''):a+' cadena'+(a>1?'s':'')+' de '+kMax+' y '+(S-a)+' de '+kMin)};
+}
+/* Costo: suma de partidas + instalación (% del equipo) + IVA 16% */
+function costo(items,bos){var eq=0,pend=[];items.forEach(function(it){if(it.imp==null)pend.push(it.c);else eq+=it.imp});
+  var cBos=eq*bos,sub=eq+cBos,iva=sub*.16;return {items:items,eq:eq,bos:bos,cBos:cBos,sub:sub,iva:iva,tot:sub+iva,pend:pend}}
 function calc(){
-  var kwh=Math.max(0,+$('cK').value||0),pago=+$('cM').value||0,pw=+$('cPw').value,cov=+$('cCov').value/100,ci=CIU[+$('cCity').value],tem=$('cTem').value,hsp=ci[tem],los=+$('cLos').value/100;
-  $('vPw').textContent=pw+' W';$('vCov').textContent=Math.round(cov*100)+'%';$('vLos').textContent=Math.round(los*100)+'%';
-  var dia=kwh/per, meta=dia*cov, porKw=hsp*(1-los);           // kWh/día que da 1 kW
+  var pago=+$('cM').value||0,pw=+$('cPw').value,cov=+$('cCov').value/100,ci=CIU[+$('cCity').value],tem=$('cTem').value,hsp=ci[tem],los=+$('cLos').value/100,P=curP();
+  $('vCov').textContent=Math.round(cov*100)+'%';$('vLos').textContent=Math.round(los*100)+'%';$('vBos').textContent=$('qBos').value+'%';
+  var kwh,dia,tar=0,eqDay=0;
+  if(MODE==='rec'){kwh=Math.max(0,+$('cK').value||0);dia=kwh/per;tar=(pago>0&&kwh>0)?pago/kwh:0}
+  else{eqDay=loadKwh();dia=eqDay*DAYS/7;kwh=dia*per;tar=+$('cTar').value||0}
+  var base=dia,evDay=$('evOn').checked?(+$('evKm').value)*EV.c100/100/EV.ef:0;dia+=evDay;if(MODE==='eq')kwh=dia*per;
+  var meta=dia*cov, porKw=hsp*(1-los);
   var kwNec=meta/porKw, n=Math.max(1,Math.ceil(kwNec*1000/pw)), kwReal=n*pw/1000;
   var prodDia=kwReal*porKw, prodMes=prodDia*30, cubre=Math.min(1,prodDia/Math.max(dia,1e-9));
-  var area=n*pw/1000*4.8;  // ~4.8 m² por kW (paneles de ~21%)
-  sol(ci,tem);R={ciu:ci.c+', '+ci.e,tem:tem,kwh:kwh,per:per,dia:dia,n:n,pw:pw,kw:kwReal,area:area,mes:prodMes,cubre:cubre,pago:pago,hsp:hsp,los:los,cov:cov};
-  if(!kwh){plSet($('cN'),'—');$('cNt').textContent='';$('cV2').innerHTML='<span class="vi">!</span>Escribe tu consumo en kWh para calcular.';$('cV2').className='verdict no';return}
-  plTween($('cN'),n,function(x){return String(Math.round(x))});$('cNt').textContent=n===1?'panel de '+pw+' W':'paneles de '+pw+' W';
-  $('cV2').className='verdict ok';$('cV2').innerHTML='<span class="vi">✓</span>Cubrirían cerca del '+Math.round(cubre*100)+'% de tu consumo'+(kwh/per*30<100?'. Tu consumo es bajo, así que un sistema chico basta.':'.');
+  var area=P.a?n*P.a*1.15:n*pw/1000*4.8;
+  var ahY=tar>0?Math.min(prodDia,dia)*365*tar:0;
+  sol(ci,tem);
+  R={mode:MODE,days:DAYS,eqDay:eqDay,loads:LOADS.map(function(r){return r.slice()}),ciu:ci.c+', '+ci.e,tem:tem,kwh:kwh,per:per,dia:dia,n:n,pw:pw,kw:kwReal,area:area,mes:prodMes,cubre:cubre,pago:pago,tar:tar,hsp:hsp,los:los,cov:cov,porKw:porKw,meta:meta,kwNec:kwNec,ahY:ahY,ah:ahY*per/365,panel:P,evDay:evDay,base:base};
+  if(!dia){plSet($('cN'),'—');$('cNt').textContent='';$('cV2').innerHTML='<span class="vi">!</span>'+(MODE==='rec'?'Escribe tu consumo en kWh para calcular.':'Agrega al menos un equipo con potencia y horas.');$('cV2').className='verdict no';quote();return}
+  plTween($('cN'),n,function(x){return String(Math.round(x))});$('cNt').textContent=(n===1?'módulo de ':'módulos de ')+pw+' W';
+  $('cV2').className='verdict ok';$('cV2').innerHTML='<span class="vi">✓</span>Cubrirían cerca del '+Math.round(cubre*100)+'% del consumo.';
   plTween($('cD'),dia,function(x){return nf(x,1)+' kWh'});plTween($('cS'),kwReal,function(x){return nf(x,2)+' kW'});plTween($('cA'),area,function(x){return '≈ '+nf(x,0)+' m²'});
   plTween($('cPm'),prodMes,function(x){return nf(x,0)+' kWh'});
-  if(pago>0){var ah=pago*cubre;R.ah=ah;plTween($('cAh'),ah,function(x){return '≈ $'+nf(x,0)});plTween($('cAy'),ah*(365/per),function(x){return '≈ $'+nf(x,0)})}
-  else{R.ah=0;plSet($('cAh'),'—');plSet($('cAy'),'—')}
-  $('cWhy').innerHTML='<b>¿Cómo se calculó?</b> '+nf(kwh,0)+' kWh ÷ '+per+' días = <b>'+nf(dia,1)+' kWh al día</b>. En '+ci.c+', 1 kW de paneles produce unos '+nf(hsp,2)+' kWh al día'+(tem==='a'?' (promedio del año)':' ('+TN[tem].toLowerCase()+')')+'; con '+Math.round(los*100)+'% de pérdidas quedan <b>'+nf(porKw,2)+' kWh</b>. Entonces necesitas '+nf(meta,1)+' ÷ '+nf(porKw,2)+' = <b>'+nf(kwNec,2)+' kW</b>, o sea '+n+' panel'+(n>1?'es':'')+' de '+pw+' W (redondeando hacia arriba).';
+  if(ahY>0){plTween($('cAh'),R.ah,function(x){return '≈ $'+nf(x,0)});plTween($('cAy'),ahY,function(x){return '≈ $'+nf(x,0)})}else{plSet($('cAh'),'—');plSet($('cAy'),'—')}
+  var ev=evDay?' + <b>'+nf(evDay,1)+' kWh</b> del auto eléctrico = <b>'+nf(dia,1)+' kWh al día</b>':'';
+  var src=MODE==='rec'?nf(kwh,0)+' kWh ÷ '+per+' días = '+(evDay?nf(base,1)+' kWh':'<b>'+nf(dia,1)+' kWh al día</b>')+ev:'Cargas: <b>'+nf(eqDay,1)+' kWh</b> por día de uso × '+DAYS+'/7 días = '+(evDay?nf(base,1)+' kWh':'<b>'+nf(dia,1)+' kWh al día</b> en promedio')+ev;
+  $('cWhy').innerHTML='<b>¿Cómo se calculó?</b> '+src+'. En '+ci.c+', 1 kW de paneles produce unos '+nf(hsp,2)+' kWh al día'+(tem==='a'?' (promedio del año)':' ('+TN[tem].toLowerCase()+')')+'; con '+Math.round(los*100)+'% de pérdidas quedan <b>'+nf(porKw,2)+' kWh</b>. Se necesitan '+nf(meta,1)+' ÷ '+nf(porKw,2)+' = <b>'+nf(kwNec,2)+' kW</b>: '+n+' módulo'+(n>1?'s':'')+' de '+pw+' W (redondeando hacia arriba).';
+  quote();
+}
+function extras(){
+  var tarE=R.tar>0?R.tar:EV.tarClase,fromCls=!(R.tar>0);
+  if($('evOn').checked){
+    var km=+$('evKm').value,e=R.evDay;$('vKm').textContent=km+' km';
+    var full=EV.kwh*tarE,sol=full*(1-R.cubre);
+    $('evE').textContent=nf(e,1)+' kWh';$('evT').textContent=nf(EV.kwh/EV.kw,1)+' h';$('evC').textContent=money(full);$('evS').textContent=R.dia?'≈ '+money(sol):'—';
+    $('evWhy').innerHTML=km+' km × '+EV.c100+' kWh/100 km ÷ '+Math.round(EV.ef*100)+'% de eficiencia de carga = <b>'+nf(e,1)+' kWh al día</b>, que se suman al consumo y a los paneles. Recargar eso toma unas '+nf(e/EV.kw*60,0)+' min al día. El cargador toma 7,000 W ÷ 220 V ≈ <b>'+nf(EV.kw*1000/EV.v,0)+' A</b> (P = V·I), por eso necesita su propio circuito. Costo con CFE a '+nf(tarE,3)+' $/kWh'+(fromCls?' (tarifa usada en clase)':'')+'; con paneles solo pagas la parte que no cubren.';
+  }
+  if($('batOn').checked){
+    var use=BATN*BAT.kwh*BAT.dod,hrs=0,lbl,val;
+    if(R.mode==='eq'){var hmax=R.loads.reduce(function(m,r){return (+r[1]>0&&+r[2]>0)?Math.max(m,+r[3]||0):m},0),pk=hmax?R.eqDay/hmax:0;hrs=pk?use/pk:0;lbl='Respaldo para el aula';val=hrs?'≈ '+nf(hrs,1)+' h de clase':'—'}
+    else{var pa=R.base/24;hrs=pa?use/pa:0;lbl='Respaldo para tu casa';val=hrs?'≈ '+nf(hrs,0)+' h':'—'}
+    $('batRl').textContent=lbl;$('batE').textContent=nf(use,1)+' kWh';$('batR').textContent=val;
+    $('batC').textContent=pr('bat')?money(BATN*pr('bat')):'por cotizar';
+    $('batY').textContent=Q.roi?nf(Q.roi,1)+' años':'—';
+    $('batWhy').innerHTML=BATN+' × '+BAT.kwh+' kWh × '+Math.round(BAT.dod*100)+'% de descarga útil = <b>'+nf(use,1)+' kWh</b>'+(R.mode==='eq'?', con el aula consumiendo su promedio en horas de clase':', con el consumo promedio de la casa')+'. La batería <b>no aumenta el ahorro</b>: con el contrato de interconexión de CFE (medición neta) la red ya guarda tus excedentes. Lo que compras es respaldo cuando se va la luz, y por eso el retorno pasa de '+(Q.roi0?nf(Q.roi0,1):'—')+' a '+(Q.roi?nf(Q.roi,1):'—')+' años. <b>Ojo:</b> el GROWATT MIN es solo de interconexión y no tiene entrada de batería; se necesita un inversor híbrido de 48 V'+(pr('hyb')?'.':'. Captura su precio para completar la cotización.');
+  }
+}
+function quote(){
+  var P=curP(),k=invK(),I=INV[k],pp=pr(P.id),ip=pr(I.k),bos=+$('qBos').value/100,full=$('qFull').checked,n=R.n||0;
+  var A=arreglo(P,n,k),pal=Math.max(1,Math.ceil(n/P.pz)),sob=pal*P.pz-n,iq=A.nInv;
+  var it=[{c:'Módulos '+P.nm+' '+P.w+' W',m:P.sku.replace(/ \(.*/,''),d:full?pal+' pallet'+(pal>1?'s':'')+' de '+P.pz+' · se instalan '+n+', quedan '+sob+' en reserva':'Prorrateo de '+n+' de '+P.pz+' módulos del pallet',q:full?pal+' pallet':n+' pz',u:full?pp:pp/P.pz,imp:pp?(full?pal*pp:n*pp/P.pz):null},
+    {c:k==='gw'?'Inversor '+I.nm:'Microinversor '+I.nm,m:I.nm,d:k==='gw'?A.txt+' · 1 por cada 13 kW de paneles':'1 por cada 4 módulos',q:iq+' pz',u:ip,imp:ip?iq*ip:null}];
+  var base=costo(it.slice(),bos);
+  if($('batOn').checked){it.push({c:'Batería EPCOM RES39220K',m:'RES39220K · 20.07 kWh, 51.2 V',d:BATN+' × 20.07 kWh LiFePO4',q:BATN+' pz',u:pr('bat'),imp:pr('bat')?BATN*pr('bat'):null});
+    it.push({c:'Inversor híbrido 48 V',m:'Para conectar la batería',d:'El GROWATT MIN no tiene entrada de batería',q:'1 pz',u:pr('hyb'),imp:pr('hyb')?pr('hyb'):null})}
+  if($('evOn').checked&&$('evChg').checked)it.push({c:'Cargador de pared 7 kW',m:'BYD · 220 V',d:'Para el BYD Dolphin Mini',q:'1 pz',u:pr('chg'),imp:pr('chg')?pr('chg'):null});
+  var C=costo(it,bos),ok=pp>0&&ip>0;
+  Q={P:P,inv:I,k:k,A:A,pal:pal,sob:sob,full:full,pp:pp,ip:ip,bos:bos,items:it,eq:C.eq,cBos:C.cBos,sub:C.sub,iva:C.iva,tot:C.tot,pend:C.pend,ok:ok};
+  var miss='<span class="mut">por cotizar</span>';
+  $('qBody').innerHTML=it.map(function(x){return '<tr><td>'+x.c+'<small>'+x.d+'</small></td><td class="r">'+x.q+'</td><td class="r">'+(x.imp!=null?money(x.imp):miss)+'</td></tr>'}).join('')+
+    '<tr><td>Instalación<small>Mano de obra, estructura y cableado · '+Math.round(bos*100)+'% del equipo</small></td><td class="r">—</td><td class="r">'+(ok?money(C.cBos):miss)+'</td></tr>'+
+    '<tr><td>IVA<small>16%</small></td><td class="r">—</td><td class="r">'+(ok?money(C.iva):miss)+'</td></tr>';
+  $('qTot').textContent=ok?money(C.tot):'—';
+  var ahY=R.ahY||0;Q.roi=ok&&ahY>0?C.tot/ahY:0;Q.roi0=ok&&ahY>0?base.tot/ahY:0;Q.tot0=base.tot;
+  $('qAh').textContent=ahY>0?money(ahY):'—';$('qRoi').textContent=Q.roi?nf(Q.roi,1)+' años':'—';$('q25').textContent=ok&&ahY>0?money(ahY*25-C.tot):'—';
+  /* Revisión eléctrica del arreglo */
+  var g=function(b){return b?'<span class="ok">✓</span> ':'<span class="bad">✗</span> '};
+  if(k==='gw'&&n){
+    $('qArr').innerHTML='<dt>Inversores</dt><dd>'+A.nInv+' × 10 kW para '+nf(R.kw,2)+' kW de paneles</dd>'+
+      '<dt>Conexión</dt><dd>'+A.txt+' en serie</dd>'+
+      '<dt>Voc por cadena</dt><dd>'+g(A.vocS<=550)+A.kMax+' × '+P.voc+' V = '+nf(A.vocS,1)+' V (máx. 600 V)</dd>'+
+      '<dt>Vmp por cadena</dt><dd>'+g(!A.lowV)+(A.vmpE?'≈ ':'')+nf(A.vmpS,0)+' V (arranca con 80 V)</dd>'+
+      (A.imp?'<dt>Corriente</dt><dd>'+(A.imp<=16?g(1):'<span class="bad">!</span> ')+nf(A.imp,2)+' A por cadena (el MPPT usa hasta 16 A)</dd>':'')+
+      '<dt>Salida CA</dt><dd>10,000 W ÷ 220 V ≈ '+nf(10000/220,0)+' A por inversor (P = V·I)</dd>';
+  }else $('qArr').innerHTML=k==='gw'?'':'<dt>Conexión</dt><dd>'+A.nInv+' microinversor'+(A.nInv>1?'es':'')+', cada uno con hasta 4 módulos en paralelo</dd><dt>Salida CA</dt><dd>2,250 W ÷ 220 V ≈ '+nf(2250/220,1)+' A por microinversor</dd>';
+  $('qArr').hidden=!$('qArr').innerHTML;
+  var w=[];if(!ok)w.push('Captura los precios sin IVA de SYSCOM (pallet e inversor) para obtener la inversión.');
+  if(!(ahY>0))w.push(MODE==='rec'?'Escribe cuánto pagaste en el recibo para calcular el ahorro.':'Escribe el precio promedio del kWh para calcular el ahorro.');
+  if(ok&&ahY>0)w.push('<b>Retorno simple:</b> '+money(C.tot)+' ÷ '+money(ahY)+' al año = <b>'+nf(Q.roi,1)+' años</b>. Los módulos duran unos 25 años.');
+  if(C.pend.length)w.push('<b>Falta cotizar:</b> '+C.pend.join(', ')+'. El total aún no lo incluye.');
+  if(k==='gw'&&n&&A.one>600&&A.S>1)w.push('<b>¿Por qué '+A.S+' cadenas?</b> Si los '+n+' módulos fueran en una sola, sumarían '+n+' × '+P.voc+' V = '+nf(A.one,1)+' V, más que los 600 V que soporta el inversor. Divididos quedan en '+nf(A.vocS,1)+' V.');
+  if(k==='gw'&&A.imp&&A.imp>16)w.push('Cada módulo da '+nf(A.imp,2)+' A y el inversor acepta 16 A por MPPT: cerca del mediodía recorta un poco la potencia. Es normal con módulos grandes y la pérdida diaria es pequeña.');
+  if(k==='gw'&&n&&R.kw<3)w.push('Para '+nf(R.kw,2)+' kW un inversor de 10 kW queda sobrado: compara con el microinversor.');
+  if(k==='gw'&&A.lowV)w.push('Con tan pocos módulos el voltaje no alcanza para arrancar el inversor central: conviene el microinversor.');
+  if(sob>0&&full)w.push('SYSCOM vende solo por pallet: quedan '+sob+' módulos sin usar para otras aulas. Desmarca la casilla para ver el prorrateo.');
+  $('qWhy').innerHTML=w.join(' ');
+  extras();
+}
+var Q={};
+/* Verificación contra el Excel de clase (carros_electricos.xlsx), con las mismas funciones */
+function verif(){
+  var P=PANELS[0],n=14,A=arreglo(P,n,'gw');
+  var X=costo([{c:'m',imp:n*DEF.lp730/P.pz},{c:'i',imp:DEF.gw},{c:'b',imp:DEF.bat},{c:'c',imp:DEF.chg}],.4);
+  var ahE=n*.73*5.5*365*4.067,ahA=ahE*.85;
+  var row=function(a,b,c){return '<tr><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td></tr>'};
+  $('vBody').innerHTML=
+   row('Inversión total','$172,942.03 (14 módulos prorrateados, inversor, batería, cargador, 40% de mano de obra e IVA)','<span class="v">✓</span> '+money2(X.tot)+' con los mismos datos y el mismo método')+
+   row('Módulos','$79,848.53 ÷ 34 × 14 = $32,878.81','<span class="v">✓</span> Igual al desmarcar “pallet completo”. Pero SYSCOM vende solo el pallet: '+money2(DEF.lp730)+' y sobran '+(P.pz-n))+
+   row('Conexión de los 14 módulos','No se indicaba','<span class="x">✗</span> En una cadena: 14 × 49.4 V = '+nf(A.one,1)+' V, arriba de 600 V. <span class="v">✓</span> '+A.txt+': '+nf(A.vocS,1)+' V')+
+   row('Nombre del inversor','“MIN100000TLX2”, 550 V nominal','<span class="v">✓</span> MIN10000TL-X2 (10 kW). 550 V es el tope del MPPT; el máximo de entrada es 600 V')+
+   row('Ahorro al año','14 × 0.73 × 5.5 × 365 × 4.067 = '+money2(ahE)+' como “ingreso”','<span class="v">✓</span> '+money2(ahA)+' al descontar 15% de pérdidas, y solo cuenta la energía que consumes. Es ahorro: CFE abona los excedentes, no los paga')+
+   row('Batería','EPCOM 20 kWh, 51.2 V','<span class="v">✓</span> Modelo RES39220K. Necesita un inversor híbrido de 48 V: el MIN10000TL-X2 no tiene entrada de batería')+
+   row('Cargador','$6,800','<span class="v">✓</span> Se cotiza. La ficha de BYD México lo lista como accesorio del Dolphin Mini: confírmalo antes de comprarlo aparte')+
+   row('Tiempo de carga','30 kWh ÷ 7 kW = 4.29 h','<span class="v">✓</span> '+EV.kwh+' kWh ÷ 7 kW = '+nf(EV.kwh/EV.kw,2)+' h (ficha de BYD: 30.08 kWh)');
 }
 function texto(){
-  if(!R.kwh)return 'Calcula cuántos paneles solares necesitas: '+URL_SITIO;
-  return 'Mi cálculo solar (Photon Labs):\n• Ciudad: '+R.ciu+'\n• Consumo: '+nf(R.kwh,0)+' kWh cada '+(R.per===60?'2 meses':'mes')+' ('+nf(R.dia,1)+' kWh/día)\n• Necesito: '+R.n+' paneles de '+R.pw+' W ('+nf(R.kw,2)+' kW)\n• Cubren ≈ '+Math.round(R.cubre*100)+'% de mi consumo'+(R.ah?'\n• Ahorro de hasta ≈ $'+nf(R.ah,0)+' por recibo':'')+'\nHaz tu cálculo: '+URL_SITIO+'#calculadora';
+  if(!R.dia)return 'Dimensiona un sistema solar con datos reales: '+URL_SITIO;
+  return 'Estimación solar (Photon Labs):\n• Ciudad: '+R.ciu+'\n• Consumo: '+nf(R.dia,1)+' kWh/día'+(R.mode==='eq'?' (levantamiento de cargas)':' (recibo de CFE)')+'\n• Sistema: '+R.n+' módulos de '+R.pw+' W ('+nf(R.kw,2)+' kW)\n• Cubre ≈ '+Math.round(R.cubre*100)+'% del consumo'+(R.evDay?'\n• Incluye auto eléctrico: '+nf(R.evDay,1)+' kWh/día':'')+($('batOn').checked?'\n• Respaldo: '+BATN+' batería'+(BATN>1?'s':'')+' de 20 kWh':'')+(R.ahY?'\n• Ahorro anual de hasta ≈ '+money(R.ahY):'')+(Q.ok?'\n• Inversión: '+money(Q.tot)+(Q.roi?' · retorno en '+nf(Q.roi,1)+' años':''):'')+'\nCalcula el tuyo: '+URL_SITIO+'#calculadora';
 }
 $('bWa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(texto()),'_blank','noopener')};
 $('bCp').onclick=function(){var t=texto(),done=function(){$('bCpT').textContent='¡Copiado!';setTimeout(function(){$('bCpT').textContent='Copiar resultado'},1800)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('Copia el texto:',t)})}else{prompt('Copia el texto:',t)}};
 $('bPdf').onclick=function(){
-  var d=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
-  $('printSum').innerHTML='<div class="pHead"><b>Photon Labs</b> · Estimación solar preliminar<span>'+d+'</span></div>'+
-  '<h1>'+(R.kwh?R.n+' paneles de '+R.pw+' W':'Sin datos')+'</h1>'+
-  '<table><tr><td>Ciudad</td><td>'+R.ciu+'</td></tr><tr><td>Consumo del recibo</td><td>'+nf(R.kwh,0)+' kWh cada '+(R.per===60?'2 meses':'mes')+'</td></tr>'+
-  '<tr><td>Consumo diario</td><td>'+nf(R.dia,1)+' kWh</td></tr>'+
-  '<tr><td>Tamaño del sistema</td><td>'+nf(R.kw,2)+' kW</td></tr>'+
-  '<tr><td>Producción estimada al mes</td><td>'+nf(R.mes,0)+' kWh</td></tr>'+
-  '<tr><td>Parte del consumo cubierta</td><td>≈ '+Math.round(R.cubre*100)+'%</td></tr>'+
-  '<tr><td>Espacio en el techo</td><td>≈ '+nf(R.area,0)+' m²</td></tr>'+
-  (R.ah?'<tr><td>Ahorro estimado (hasta)</td><td>≈ $'+nf(R.ah,0)+' por recibo · ≈ $'+nf(R.ah*365/R.per,0)+' al año</td></tr>':'')+'</table>'+
-  '<p>'+$('cWhy').innerHTML+'</p>'+
-  '<p class="pFine">Supuestos: '+R.ciu+'; '+nf(R.hsp,2)+' kWh/día por kW instalado ('+(R.tem==='a'?'promedio del año':TN[R.tem].toLowerCase())+') (ProfileSolar, datos NASA POWER); pérdidas '+Math.round(R.los*100)+'%. Estimación preliminar con fines educativos; CFE cobra por escalones y el ahorro real puede variar. No sustituye una cotización profesional.</p>'+
-  '<p class="pFine">Marco Uriarte · A01744009 · TE1020 · Tec de Monterrey Campus Sinaloa · '+URL_SITIO+'</p>';
+  var now=new Date(),d=now.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),pad=function(v){return ('0'+v).slice(-2)};
+  var folio='PL-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes());
+  var P=Q.P||curP(),tem=R.tem==='a'?'promedio anual':TN[R.tem].toLowerCase();
+  var kpi=function(l,v){return '<div><span>'+l+'</span><b>'+v+'</b></div>'};
+  var cons=R.mode==='eq'?
+    '<table><thead><tr><th>Equipo</th><th class="r">W</th><th class="r">Cant.</th><th class="r">h/día</th><th class="r">kWh/día</th></tr></thead><tbody>'+R.loads.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+nf(+r[1],0)+'</td><td class="r">'+nf(+r[2],0)+'</td><td class="r">'+nf(+r[3],1)+'</td><td class="r">'+nf((+r[1])*(+r[2])*(+r[3])/1000,2)+'</td></tr>'}).join('')+'</tbody><tfoot><tr><td colspan="4">Total por día de uso</td><td class="r">'+nf(R.eqDay,2)+'</td></tr></tfoot></table><p>Uso de '+R.days+' días por semana: consumo promedio de <b>'+nf(R.dia,2)+' kWh/día</b> ('+nf(R.dia*30,0)+' kWh/mes).</p>'
+    :'<p>Consumo del recibo de CFE: <b>'+nf(R.kwh,0)+' kWh</b> en un periodo de '+(R.per===60?'2 meses':'1 mes')+(R.pago?' con un importe de '+money(R.pago)+' (≈ '+money(R.tar).replace('$','$')+' por kWh, '+nf(R.tar,2)+' MXN/kWh)':'')+'. Consumo promedio: <b>'+nf(R.dia,2)+' kWh/día</b>.</p>';
+  if(R.evDay)cons+='<p>Incluye la carga diaria de un BYD Dolphin Mini: '+$('evKm').value+' km × 10 kWh/100 km ÷ 90% = <b>'+nf(R.evDay,2)+' kWh/día</b> (cargador de 7 kW: '+nf(EV.kwh/EV.kw,1)+' h para una carga completa).</p>';
+  var comp='<table><thead><tr><th>Componente</th><th>Modelo</th><th class="r">Cant.</th><th class="r">P. unitario</th><th class="r">Importe</th></tr></thead><tbody>'+
+    Q.items.map(function(x){return '<tr><td>'+x.c.replace(/ (LEAPTON|LONGi|GROWATT|NEP|EPCOM).*$/,'')+'<br><small>'+x.d+'</small></td><td>'+x.m+'</td><td class="r">'+x.q+'</td><td class="r">'+(x.u?money2(x.u):'Por cotizar')+'</td><td class="r">'+(x.imp!=null?money2(x.imp):'—')+'</td></tr>'}).join('')+
+    '<tr><td>Instalación</td><td>Mano de obra, estructura y cableado · '+Math.round(Q.bos*100)+'%</td><td class="r">—</td><td class="r">—</td><td class="r">'+(Q.ok?money2(Q.cBos):'—')+'</td></tr>'+
+    '<tr><td colspan="4">Subtotal</td><td class="r">'+(Q.ok?money2(Q.sub):'—')+'</td></tr>'+
+    '<tr><td colspan="4">IVA 16%</td><td class="r">'+(Q.ok?money2(Q.iva):'—')+'</td></tr></tbody>'+
+    '<tfoot><tr><td colspan="4">Inversión total (MXN, IVA incluido)</td><td class="r">'+(Q.ok?money2(Q.tot):'Por cotizar')+'</td></tr></tfoot></table>'+
+    (Q.pend.length?'<p class="pn"><b>Falta cotizar:</b> '+Q.pend.join(', ')+'. El total no lo incluye.</p>':'')+
+    (Q.full&&Q.sob>0?'<p class="pn">SYSCOM vende este módulo solo por pallet de '+P.pz+' piezas: se instalan '+R.n+' y quedan '+Q.sob+' en reserva para ampliaciones u otras aulas.</p>':'');
+  var h='<header class="pH"><div><b class="pB">Photon Labs</b><span>Ingeniería fotovoltaica · Culiacán, Sinaloa</span></div><div class="pM"><span>Folio '+folio+'</span><span>'+d+'</span></div></header>'+
+   '<h1>Propuesta técnica-económica preliminar</h1><p class="pSub">Sistema fotovoltaico interconectado · '+R.ciu+'</p>'+
+   '<div class="pK">'+kpi('Sistema',nf(R.kw,2)+' kW')+kpi('Módulos',R.n+' × '+R.pw+' W')+kpi('Cobertura','≈ '+Math.round(R.cubre*100)+'%')+kpi('Inversión',Q.ok?money(Q.tot):'Por cotizar')+kpi('Ahorro anual',R.ahY?money(R.ahY):'—')+kpi('Retorno',Q.roi?nf(Q.roi,1)+' años':'—')+'</div>'+
+   '<h2><span>01</span>Resumen ejecutivo</h2><p>Para cubrir cerca del '+Math.round(R.cubre*100)+'% de un consumo promedio de '+nf(R.dia,1)+' kWh/día en '+R.ciu+' se propone un sistema de <b>'+nf(R.kw,2)+' kW</b> con <b>'+R.n+' módulos '+P.nm+' de '+P.w+' W</b> y <b>'+Q.A.nInv+' '+(Q.k==='gw'?'inversor'+(Q.A.nInv>1?'es':'')+' '+Q.inv.nm:'microinversor'+(Q.A.nInv>1?'es':'')+' '+Q.inv.nm)+'</b>'+($('batOn').checked?', con '+BATN+' batería'+(BATN>1?'s':'')+' de respaldo':'')+'. Producción estimada: <b>'+nf(R.mes,0)+' kWh/mes</b>'+(Q.ok&&R.ahY?'. Inversión de '+money(Q.tot)+' con retorno simple estimado de '+nf(Q.roi,1)+' años':'')+'.</p>'+
+   '<h2><span>02</span>Consumo</h2>'+cons+
+   '<h2><span>03</span>Dimensionamiento</h2><table class="pc"><tbody>'+
+     '<tr><td>Producción de 1 kW en '+R.ciu+' ('+tem+')</td><td class="r">'+nf(R.hsp,2)+' kWh/día</td></tr>'+
+     '<tr><td>Pérdidas del sistema</td><td class="r">'+Math.round(R.los*100)+'%</td></tr>'+
+     '<tr><td>Producción útil por kW</td><td class="r">'+nf(R.porKw,2)+' kWh/día</td></tr>'+
+     '<tr><td>Energía a cubrir ('+Math.round(R.cov*100)+'% del consumo)</td><td class="r">'+nf(R.meta,2)+' kWh/día</td></tr>'+
+     '<tr><td>Potencia requerida</td><td class="r">'+nf(R.kwNec,2)+' kW</td></tr>'+
+     '<tr><td>Potencia instalada ('+R.n+' × '+R.pw+' W)</td><td class="r">'+nf(R.kw,2)+' kW</td></tr>'+
+     '<tr><td>Espacio estimado en techo</td><td class="r">≈ '+nf(R.area,0)+' m²</td></tr>'+
+     (Q.k==='gw'?'<tr><td>Conexión al inversor ('+Q.A.txt+')</td><td class="r">Voc '+nf(Q.A.vocS,1)+' V ≤ 600 V</td></tr>':'<tr><td>Conexión</td><td class="r">'+Q.A.nInv+' microinversores × 4 módulos</td></tr>')+'</tbody></table>'+
+   '<h2><span>04</span>Componentes y presupuesto</h2>'+comp+
+   '<h2><span>05</span>Evaluación económica</h2><table class="pc"><tbody>'+
+     '<tr><td>Precio promedio de la energía</td><td class="r">'+(R.tar?nf(R.tar,2)+' MXN/kWh':'—')+'</td></tr>'+
+     '<tr><td>Energía ahorrada al año</td><td class="r">'+nf(Math.min(R.mes/30,R.dia)*365,0)+' kWh</td></tr>'+
+     '<tr><td>Ahorro anual estimado</td><td class="r">'+(R.ahY?money(R.ahY):'—')+'</td></tr>'+
+     ($('batOn').checked?'<tr><td>Retorno sin baterías (las baterías dan respaldo, no ahorro)</td><td class="r">'+(Q.roi0?nf(Q.roi0,1)+' años':'—')+'</td></tr>':'')+
+     '<tr><td>Retorno simple de la inversión</td><td class="r">'+(Q.roi?nf(Q.roi,1)+' años':'—')+'</td></tr>'+
+     '<tr><td>Ahorro neto en 25 años</td><td class="r">'+(Q.ok&&R.ahY?money(R.ahY*25-Q.tot):'—')+'</td></tr></tbody></table>'+
+   '<h2><span>06</span>Supuestos y fuentes</h2><ul class="pL"><li>Producción solar por estación: ProfileSolar con datos de NASA POWER (consulta: 29 nov 2026).</li><li>Módulos, inversores y baterías: fichas técnicas y precios sin IVA de SYSCOM capturados en clase (30 nov 2026); se agrega IVA de 16%.</li><li>Instalación (mano de obra, estructura y cableado): '+Math.round(Q.bos*100)+'% del costo del equipo, valor usado en clase.</li>'+(Q.k==='gw'?'<li>Cadenas de hasta 550 V de Voc (tope del MPPT del GROWATT; máximo absoluto 600 V) y 1 inversor por cada 13 kW de paneles.</li>':'')+($('evOn').checked?'<li>Auto eléctrico: consumo oficial de 10 kWh/100 km (NEDC, ficha de BYD México) y 90% de eficiencia de carga (supuesto).</li>':'')+($('batOn').checked?'<li>Batería: 90% de profundidad de descarga (ficha del fabricante).</li>':'')+'<li>El ahorro es un máximo: CFE cobra por escalones y cargos fijos. No incluye trámites de interconexión ni mantenimiento.</li><li>Estimación preliminar con fines académicos; no sustituye un proyecto ejecutivo.</li></ul>'+
+   '<div class="pS"><div><span class="pLn"></span><b>Marco Uriarte</b><span>Responsable técnico · A01744009</span><span>TE1020 Análisis de Circuitos Eléctricos · Tec de Monterrey, Campus Sinaloa</span></div><div class="pQ"><span>Consulta y actualiza esta estimación en</span><b>'+URL_SITIO.replace('https://','')+'</b></div></div>';
+  $('printSum').innerHTML=h;
   document.body.classList.add('printing');setTimeout(function(){window.print();document.body.classList.remove('printing')},50)};
+
+renderLoads();syncPanel();syncInv();syncX();verif();
 calc();
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(calc,150)});
 })();
@@ -1173,8 +1640,9 @@ if(hasPop){
 function flash(id,live,txt){var u=$(id);if(!u)return;u.classList.remove('on');void u.offsetWidth;u.classList.add('on');clearTimeout(u._t);u._t=setTimeout(function(){u.classList.remove('on')},1800);
   var l=$(live);clearTimeout(l._t);l._t=setTimeout(function(){l.textContent=txt()},700)}
 var ready=false;setTimeout(function(){ready=true},400);
-['cK','cM','cPw','cCov','cTem','cLos','cCity'].forEach(function(i){var e=$(i);e&&e.addEventListener(i==='cTem'||i==='cCity'?'change':'input',function(){if(ready)flash('updC','liveC',function(){return 'Resultado actualizado: '+$('cN').textContent+' '+$('cNt').textContent})})});
-document.querySelectorAll('#cPer button').forEach(function(b){b.addEventListener('click',function(){flash('updC','liveC',function(){return 'Resultado actualizado: '+$('cN').textContent+' '+$('cNt').textContent})})});
+['cK','cM','cCov','cTem','cLos','cCity','cTar','qPP','qIP','qBos','qPan','qInv','evKm','evOn'].forEach(function(i){var e=$(i);e&&e.addEventListener(i==='cTem'||i==='cCity'?'change':'input',function(){if(ready)flash('updC','liveC',function(){return 'Resultado actualizado: '+$('cN').textContent+' '+$('cNt').textContent})})});
+document.querySelectorAll('#cPer button,#cMode button,#cDays button,#lReset,#lAdd').forEach(function(b){b.addEventListener('click',function(){flash('updC','liveC',function(){return 'Resultado actualizado: '+$('cN').textContent+' '+$('cNt').textContent})})});
+$('lBody').addEventListener('input',function(){flash('updC','liveC',function(){return 'Resultado actualizado: '+$('cN').textContent+' '+$('cNt').textContent})});
 function simF(){if(ready)flash('updS','liveS',function(){return 'Resultado actualizado: el panel da hasta '+$('bigP').textContent})}
 document.querySelectorAll('#day button,#dev button,.pre button').forEach(function(b){b.addEventListener('click',simF)});
 ['ang','el','G','T','S','Pa','R','cV','cI','alb'].forEach(function(i){var e=$(i);e&&e.addEventListener('input',simF)});

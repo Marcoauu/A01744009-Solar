@@ -559,11 +559,7 @@ h2{line-height:1.2}.cta2 h2{max-width:28ch}
 .sw input:checked{background:#2F80ED}.sw input:checked::after{transform:translateX(18px)}
 .sw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.sw input,.sw input::after{transition:none}}
-.vchk{margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}
-.vtab-w{overflow-x:auto}
-.vtab{min-width:560px;font-size:13.5px}.vtab td:first-child{font-weight:600;width:24%}.vtab td{font-family:inherit}
-.vtab .x{color:var(--wtx,#8A5A00)}.vtab .v{color:var(--acc)}
-@media(max-width:600px){.vtab{min-width:0}.vtab thead{display:none}.vtab tr{display:block;padding:10px 0;border-bottom:1px solid var(--ln)}.vtab td{display:block;border:0;padding:2px 0;width:auto!important}.vtab td:nth-child(2)::before{content:"Excel: ";color:var(--mut)}.vtab td:nth-child(3)::before{content:"Página: ";color:var(--mut)}}
+
 .share button{flex:1 1 auto!important;min-width:0!important}
 @media(max-width:400px){.qtab{font-size:13px}.qtab td,.qtab th{padding-left:4px;padding-right:4px}.qtab td small{font-size:11px}.qtab tfoot td{font-size:17px}}
 .quo-out{min-width:0;overflow-x:auto}
@@ -827,10 +823,6 @@ body{overflow-x:clip}
 <p class="now" id="qWhy"></p>
 </div>
 </div>
-<details class="more vchk"><summary>Verificación contra el Excel de clase</summary>
-<p class="fine" style="margin:10px 0 8px">Revisamos el cálculo que hicimos en clase (<em>carros_electricos.xlsx</em>) con las fichas técnicas de SYSCOM. La columna “Esta página” la calcula el mismo código de la cotización.</p>
-<div class="vtab-w" tabindex="0" role="region" aria-label="Comparación con el Excel de clase"><table class="qtab vtab"><thead><tr><th scope="col">Concepto</th><th scope="col">Excel de clase</th><th scope="col">Esta página</th></tr></thead><tbody id="vBody"></tbody></table></div>
-</details>
 </div>
 <div class="card sunc">
 <div class="sunh"><div><span class="klabel">El sol en tu ciudad</span><h3 id="sT" style="margin:2px 0 4px;font-size:20px"></h3><p id="sTx" class="mut" style="margin:0;font-size:14px"></p></div>
@@ -1503,22 +1495,6 @@ function quote(){
   extras();
 }
 var Q={};
-/* Verificación contra el Excel de clase (carros_electricos.xlsx), con las mismas funciones */
-function verif(){
-  var P=PANELS[0],n=14,A=arreglo(P,n,'gw');
-  var X=costo([{c:'m',imp:n*DEF.lp730/P.pz},{c:'i',imp:DEF.gw},{c:'b',imp:DEF.bat},{c:'c',imp:DEF.chg}],.4);
-  var ahE=n*.73*5.5*365*4.067,ahA=ahE*.85;
-  var row=function(a,b,c){return '<tr><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td></tr>'};
-  $('vBody').innerHTML=
-   row('Inversión total','$172,942.03 (14 módulos prorrateados, inversor, batería, cargador, 40% de mano de obra e IVA)','<span class="v">✓</span> '+money2(X.tot)+' con los mismos datos y el mismo método')+
-   row('Módulos','$79,848.53 ÷ 34 × 14 = $32,878.81','<span class="v">✓</span> Igual al desmarcar “pallet completo”. Pero SYSCOM vende solo el pallet: '+money2(DEF.lp730)+' y sobran '+(P.pz-n))+
-   row('Conexión de los 14 módulos','No se indicaba','<span class="x">✗</span> En una cadena: 14 × 49.4 V = '+nf(A.one,1)+' V, arriba de 600 V. <span class="v">✓</span> '+A.txt+': '+nf(A.vocS,1)+' V')+
-   row('Nombre del inversor','“MIN100000TLX2”, 550 V nominal','<span class="v">✓</span> MIN10000TL-X2 (10 kW). 550 V es el tope del MPPT; el máximo de entrada es 600 V')+
-   row('Ahorro al año','14 × 0.73 × 5.5 × 365 × 4.067 = '+money2(ahE)+' como “ingreso”','<span class="v">✓</span> '+money2(ahA)+' al descontar 15% de pérdidas, y solo cuenta la energía que consumes. Es ahorro: CFE abona los excedentes, no los paga')+
-   row('Batería','EPCOM 20 kWh, 51.2 V','<span class="v">✓</span> Modelo RES39220K. Necesita un inversor híbrido de 48 V: el MIN10000TL-X2 no tiene entrada de batería')+
-   row('Cargador','$6,800','<span class="v">✓</span> Se cotiza. La ficha de BYD México lo lista como accesorio del Dolphin Mini: confírmalo antes de comprarlo aparte')+
-   row('Tiempo de carga','30 kWh ÷ 7 kW = 4.29 h','<span class="v">✓</span> '+EV.kwh+' kWh ÷ 7 kW = '+nf(EV.kwh/EV.kw,2)+' h (ficha de BYD: 30.08 kWh)');
-}
 function texto(){
   if(!R.dia)return 'Dimensiona un sistema solar con datos reales: '+URL_SITIO;
   return 'Estimación solar (Photon Labs):\n• Ciudad: '+R.ciu+'\n• Consumo: '+nf(R.dia,1)+' kWh/día'+(R.mode==='eq'?' (levantamiento de cargas)':' (recibo de CFE)')+'\n• Sistema: '+R.n+' módulos de '+R.pw+' W ('+nf(R.kw,2)+' kW)\n• Cubre ≈ '+Math.round(R.cubre*100)+'% del consumo'+(R.evDay?'\n• Incluye auto eléctrico: '+nf(R.evDay,1)+' kWh/día':'')+($('batOn').checked?'\n• Respaldo: '+BATN+' batería'+(BATN>1?'s':'')+' de 20 kWh':'')+(R.ahY?'\n• Ahorro anual de hasta ≈ '+money(R.ahY):'')+(Q.ok?'\n• Inversión: '+money(Q.tot)+(Q.roi?' · retorno en '+nf(Q.roi,1)+' años':''):'')+'\nCalcula el tuyo: '+URL_SITIO+'#calculadora';
@@ -1570,7 +1546,7 @@ $('bPdf').onclick=function(){
   $('printSum').innerHTML=h;
   document.body.classList.add('printing');setTimeout(function(){window.print();document.body.classList.remove('printing')},50)};
 
-renderLoads();syncPanel();syncInv();syncX();verif();
+renderLoads();syncPanel();syncInv();syncX();
 calc();
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(calc,150)});
 })();

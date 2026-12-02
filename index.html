@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador de celdas solares · Photon Labs · A01744009</title>
+<title>Simulador de celdas solares · Celda Norte · A01744009</title>
 <meta name="description" content="Simulador de celdas solares y calculadora con tu recibo de luz: cuántos paneles necesitas, cuánto ahorras y por qué funcionan.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Photon Labs">
+<meta property="og:site_name" content="Celda Norte">
 <meta property="og:title" content="¿Cuánta electricidad puede darte un panel solar?">
 <meta property="og:description" content="Simulador de celdas solares y calculadora con tu recibo de luz. Descubre cuántos paneles necesitas y por qué funcionan.">
 <meta property="og:url" content="https://marcoauu.github.io/A01744009-Solar/">
 <meta property="og:image" content="https://marcoauu.github.io/A01744009-Solar/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Photon Labs: simulador de celdas solares">
+<meta property="og:image:alt" content="Celda Norte: simulador de celdas solares">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071F4A">
@@ -290,6 +290,46 @@ body{transition:background-color .25s,color .25s}
 @media(max-width:760px){.hwrap{max-width:340px;margin-top:12px}}
 /* escena */
 .scene{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:14px}
+.sc-paper{fill:var(--bg);stroke:var(--ln)}
+.sc-hatch{stroke:currentColor;stroke-opacity:.3;stroke-width:1}
+.sc-prot{fill:none;stroke:currentColor;stroke-opacity:.28;stroke-dasharray:3 4}
+.sc-tick{stroke:currentColor;stroke-opacity:.35;stroke-width:1}
+.sc-sun{fill:#FFC93C;stroke:#F5A400;stroke-width:1.5}.sc-sr{stroke:#F5A400;stroke-width:1.8;stroke-linecap:round}
+.sc-halo{fill:#FFC93C;fill-opacity:.16;stroke:#F5A400;stroke-opacity:.4;stroke-dasharray:2 3}
+.sc-cl path{fill:var(--card);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2;transition:opacity .4s}
+.sc-ray{fill:none;stroke:#F5A400;stroke-width:1.6;stroke-dasharray:7 5;animation:scRay 1s linear infinite}
+.sc-ray.off{stroke-opacity:.35;stroke-dasharray:2 4}
+@keyframes scRay{to{stroke-dashoffset:-24}}
+.sc-post{fill:var(--card);stroke:currentColor;stroke-width:1.4}
+.sc-pnl{fill:var(--card);stroke:currentColor;stroke-width:1.6}
+.sc-cells rect{fill:#2F80ED;transition:fill .3s}
+.sc-hinge{fill:var(--card);stroke:currentColor;stroke-width:1.4}
+.sc-n{stroke:currentColor;stroke-width:1.4}
+.sc-sd{fill:none;stroke:#F5A400;stroke-width:1.3;stroke-dasharray:3 3}
+.sc-th{fill:none;stroke:#F5A400;stroke-width:1.6}
+.sc-thb rect{fill:#071F4A}.tsvg .sc-thb text{fill:#FFC93C;font-weight:600;font-size:12px}
+.sc-lead{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-opacity:.8}.sc-red{stroke:#D64545;stroke-opacity:1}
+.sc-ro rect{fill:var(--card);stroke:var(--ln)}.tsvg .sc-ro text{font-size:11.5px}.tsvg .sc-ro .sc-rob{font-weight:600}.tsvg .sc-ro .sc-roh{font-family:inherit;font-weight:700;font-size:12px}
+.tsvg .sc-tb text{font-size:9.5px;fill-opacity:.55;letter-spacing:.08em}
+.tsvg .sc-lbl{font-size:11.5px;fill-opacity:.85}
+.lab{display:grid;grid-template-columns:184px minmax(0,1fr);gap:22px;align-items:start;margin:4px 0 6px}
+.lab-r{padding-top:6px}
+.dmm{margin:0}.dmm svg{display:block;width:100%;height:auto}
+.dmm-br{fill:#FFC93C;font:600 8.5px var(--mono);letter-spacing:.12em}
+.dmm-an{fill:#1B241B;font:600 8px var(--mono);opacity:.72}
+.dmm-u{fill:#1B241B;font:700 15px var(--mono)}
+.dmm-bt rect{fill:#24365C}.dmm-bt text{fill:#DCE9FB;font:600 7.5px var(--mono)}
+.dmm-dial text{fill:#DCE9FB;font:600 10px var(--mono);opacity:.5}.dmm-dial text.on{fill:#FFC93C;opacity:1}
+.dmm-j circle{fill:#0B1426;stroke:#5B6B86;stroke-width:1.5}.dmm-j text{fill:#DCE9FB;font:600 7.5px var(--mono);opacity:.7}
+.dmm-lead{fill:none;stroke:#1B241B;stroke-width:4.5;stroke-linecap:round}.dmm-red{stroke:#D64545}
+#dmmK{transform-box:view-box;transform-origin:92px 186px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.dmm-m{display:flex;gap:6px;margin-top:10px}
+.dmm-m button{flex:1;min-height:0!important;padding:8px 6px!important;font-size:13px!important;min-width:0!important}
+.dmm figcaption{font:400 12.5px/1.45 "IBM Plex Sans",system-ui,sans-serif;color:var(--mut);margin-top:8px;letter-spacing:0}
+.dmm figcaption b{color:var(--tx)}
+@media(max-width:560px){.sc-ro,.sc-tb{display:none}}
+@media(max-width:520px){.lab{grid-template-columns:1fr;gap:12px}.dmm{max-width:230px;width:100%;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.sc-ray{animation:none}#dmmK{transition:none}}
 #clouds .cl{transition:opacity .5s;fill:#fff;opacity:0}
 #sun,#sunGlow,#pcells{transition:opacity .5s,fill .5s}
 
@@ -321,7 +361,7 @@ body{transition:background-color .25s,color .25s}
 #tip{border:1px solid var(--ringc)}
 .verdict.no{background:var(--wbg)}
 .chips button.on,.pre button.on{background:var(--onbg)!important}
-html[data-theme=dark] .scene{filter:saturate(.92) brightness(.9)}
+
 
 /* ===== v6 ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -586,7 +626,7 @@ body{overflow-x:clip}
 <main id="main">
 <header class="cover" id="inicio"><div class="wrap cv">
 <div class="cv-txt">
-<p class="cv-kicker"><b>Photon Labs</b><span>Ingeniería fotovoltaica · Culiacán, Sinaloa</span></p>
+<p class="cv-kicker"><b>Celda Norte</b><span>Ingeniería fotovoltaica · Culiacán, Sinaloa</span></p>
 <h1>Energía solar, dimensionada con datos reales.</h1>
 <p class="cv-lead">Simulamos cómo responde una celda solar al clima y a su orientación, calculamos cuántos paneles necesita un inmueble a partir de su recibo de CFE y respaldamos cada cifra con mediciones en sitio y datos de NASA POWER.</p>
 <div class="cv-cta"><a class="btn b1" href="#simulador">Abrir el simulador</a><a class="cv-link" href="#calculadora">Calcular con un recibo de luz <span aria-hidden="true">→</span></a></div>
@@ -634,37 +674,61 @@ body{overflow-x:clip}
 <button class="reset" id="rst">Restablecer</button>
 </div>
 <div class="card res">
-<svg id="scn" class="scene" viewBox="0 0 400 170" role="img" aria-label="Escena: día soleado, panel de frente al sol">
+<svg id="scn" class="scene tsvg" viewBox="0 0 560 272" role="img" aria-label="Dibujo técnico: día soleado, panel de frente al sol">
 <defs>
-<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" offset="0" stop-color="#3D8EF0"/><stop id="sk2" offset="1" stop-color="#CFE5FF"/></linearGradient>
-<radialGradient id="sunG"><stop offset="0" stop-color="#FFE08A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFC93C" stop-opacity=".45"/><stop offset="1" stop-color="#FFC93C" stop-opacity="0"/></radialGradient>
-<linearGradient id="rayG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A" stop-opacity=".9"/><stop offset="1" stop-color="#FFC93C" stop-opacity=".15"/></linearGradient>
-<clipPath id="scClip"><rect width="400" height="170" rx="14"/></clipPath>
-<symbol id="cld" viewBox="0 -14 120 64" overflow="visible"><path d="M22 46h76a18 18 0 0 0 1-36 24 24 0 0 0-45-6A17 17 0 0 0 22 46z"/></symbol>
+<pattern id="scGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="currentColor" stroke-opacity=".07"/></pattern>
+<marker id="scAr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8z" fill="#F5A400"/></marker>
+<marker id="scAn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8z" fill="currentColor"/></marker>
 </defs>
-<g clip-path="url(#scClip)">
-<rect width="400" height="170" fill="url(#skyG)"/>
-<g id="sun" transform="translate(211,33.5)"><circle r="44" fill="url(#sunG)" id="sunGlow"/><circle r="15" fill="#FFC93C"/></g>
+<rect class="sc-paper" x=".5" y=".5" width="559" height="271" rx="12"/>
+<rect x=".5" y=".5" width="559" height="271" rx="12" fill="url(#scGrid)"/>
+<g id="scArc"></g>
+<path class="twire" d="M24 226H536"/>
+<path class="sc-hatch" d="M30 226l-8 9M44 226l-8 9M58 226l-8 9M72 226l-8 9M86 226l-8 9M100 226l-8 9M114 226l-8 9M128 226l-8 9M142 226l-8 9M156 226l-8 9M170 226l-8 9M184 226l-8 9M198 226l-8 9M212 226l-8 9M226 226l-8 9M240 226l-8 9M254 226l-8 9M268 226l-8 9M282 226l-8 9M296 226l-8 9M310 226l-8 9M324 226l-8 9M338 226l-8 9M352 226l-8 9M366 226l-8 9M380 226l-8 9M394 226l-8 9M408 226l-8 9M422 226l-8 9M436 226l-8 9M450 226l-8 9M464 226l-8 9M478 226l-8 9M492 226l-8 9M506 226l-8 9M520 226l-8 9M534 226l-8 9"/>
+<g id="scCl" class="sc-cl"><path id="cl1" d="M0 0h52a12 12 0 0 0 0-24 18 18 0 0 0-33-6A13 13 0 0 0 0 0z"/><path id="cl2" d="M0 0h64a14 14 0 0 0 1-28 21 21 0 0 0-39-6A15 15 0 0 0 0 0z"/><path id="cl3" d="M0 0h46a11 11 0 0 0 0-22 16 16 0 0 0-29-5A12 12 0 0 0 0 0z"/></g>
 <g id="rays"></g>
-<g id="clouds">
-<g class="cl c1"><use href="#cld" x="30" y="14" width="110" height="46"/></g>
-<g class="cl c2"><use href="#cld" x="230" y="6" width="130" height="54"/></g>
-<g class="cl c3"><use href="#cld" x="120" y="34" width="120" height="50"/></g>
+<g id="sun"><circle class="sc-halo" r="21"/><path class="sc-sr" d="M0-19v-6M0 19v6M-19 0h-6M19 0h6M-13.4-13.4l-4.3-4.3M13.4 13.4l4.3 4.3M-13.4 13.4l-4.3 4.3M13.4-13.4l4.3-4.3"/><circle class="sc-sun" r="12"/></g>
+<text id="scAl" class="tsm" text-anchor="middle">α = 50°</text>
+<path class="sc-post" d="M326 226V160h8v66z"/><path class="twire" d="M314 226h32"/>
+<g id="panel" transform="translate(330,160)">
+<rect class="sc-pnl" x="-64" y="-5" width="128" height="10" rx="1.5"/>
+<g id="pcells" class="sc-cells"><rect x="-61" y="-5" width="11.5" height="3.6"/><rect x="-47.6" y="-5" width="11.5" height="3.6"/><rect x="-34.2" y="-5" width="11.5" height="3.6"/><rect x="-20.8" y="-5" width="11.5" height="3.6"/><rect x="-7.4" y="-5" width="11.5" height="3.6"/><rect x="6" y="-5" width="11.5" height="3.6"/><rect x="19.4" y="-5" width="11.5" height="3.6"/><rect x="32.8" y="-5" width="11.5" height="3.6"/><rect x="46.2" y="-5" width="11.5" height="3.6"/></g>
+<path class="tthin" d="M-64 1.5H64"/>
+<circle r="4" class="sc-hinge"/>
 </g>
-<rect y="140" width="400" height="30" fill="#BFD6F5"/><rect y="140" width="400" height="2.5" fill="#9DBEEA"/>
-<rect x="267" y="104" width="6" height="38" rx="2" fill="#5B6B86"/><rect x="256" y="139" width="28" height="4" rx="2" fill="#5B6B86"/>
-<g id="panel" transform="translate(270,104)">
-<rect x="-62" y="-4" width="124" height="8" rx="2.5" fill="#071F4A"/>
-<rect x="-60" y="-1" width="120" height="3.5" rx="1" fill="#E7EEF8"/>
-<g id="pcells" fill="#2F80ED"><rect x="-58" y="-7.5" width="17" height="4" rx="1"/><rect x="-38" y="-7.5" width="17" height="4" rx="1"/><rect x="-18" y="-7.5" width="17" height="4" rx="1"/><rect x="0" y="-7.5" width="17" height="4" rx="1"/><rect x="20" y="-7.5" width="17" height="4" rx="1"/><rect x="40" y="-7.5" width="17" height="4" rx="1"/></g>
-<circle r="3.2" fill="#5B6B86"/>
-</g>
-<g id="badge" transform="translate(12,128)"><rect id="badgeR" width="170" height="30" rx="15" fill="#071F4A" fill-opacity=".72"/><text id="badgeT" x="85" y="20" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Soleado · 1000 W/m²</text></g>
-</g>
+<g id="scN"></g>
+<g id="scTh"></g>
+<g id="scLeads"><path class="sc-lead sc-red" d="M333 204c30 0 40 22 92 22s52 30 70 46"/><path class="sc-lead" d="M327 210c38 0 44 22 96 22s46 26 58 40"/><text class="tsm" x="518" y="262" text-anchor="end">al multímetro ↓</text></g>
+<g id="scLbl"><path class="tdim" id="scLp" d=""/><text class="sc-lbl" id="scLt" text-anchor="end">Panel FV · 36 celdas</text></g>
+<g transform="translate(16,16)" class="sc-ro"><rect width="150" height="78" rx="6"/><text x="10" y="18" class="sc-roh" id="roH">Soleado</text><path d="M10 25H140" stroke="var(--ln)"/><g transform="translate(0,22)"><text x="10" y="16">G</text><text x="140" y="16" text-anchor="end" id="roG">1000 W/m²</text><text x="10" y="32">cos θ</text><text x="140" y="32" text-anchor="end" id="roC">1.00</text><text x="10" y="48" class="sc-rob">Recibe</text><text x="140" y="48" text-anchor="end" class="sc-rob" id="roE">1000 W/m²</text></g></g>
+<g class="sc-tb" transform="translate(24,258)"><text x="0" y="0">FIG. 01 · VISTA LATERAL · S/E</text></g>
 </svg>
+<div class="lab">
+<figure class="dmm" aria-labelledby="dmmCap">
+<svg id="dmm" viewBox="0 0 184 270" role="img" aria-label="Multímetro: 21.60 volts de corriente directa">
+<rect width="184" height="250" rx="24" fill="#F5A400"/><rect x="5" y="5" width="174" height="240" rx="20" fill="none" stroke="#071F4A" stroke-opacity=".18"/>
+<rect x="12" y="12" width="160" height="226" rx="14" fill="#071F4A"/>
+<text x="92" y="28" text-anchor="middle" class="dmm-br">CELDA NORTE · DMM-01</text>
+<rect x="22" y="36" width="140" height="78" rx="6" fill="#B9C7B0"/><rect x="25" y="39" width="134" height="72" rx="4" fill="#C8D5BF"/>
+<text x="31" y="50" class="dmm-an">DC</text><text x="52" y="50" class="dmm-an">AUTO</text><text x="153" y="50" class="dmm-an" text-anchor="end" id="dmmQ">Voc</text>
+<g id="dmmD" transform="translate(30,56)"></g>
+<text x="153" y="106" class="dmm-u" text-anchor="end" id="dmmU">V</text>
+<g class="dmm-bt"><rect x="24" y="124" width="40" height="16" rx="8"/><rect x="120" y="124" width="40" height="16" rx="8"/><text x="44" y="135.5" text-anchor="middle">HOLD</text><text x="140" y="135.5" text-anchor="middle">RANGE</text></g>
+<g class="dmm-dial"><text x="56" y="160" text-anchor="middle">OFF</text><text x="92" y="150" text-anchor="middle" id="dmmLV">V⎓</text><text x="128" y="160" text-anchor="middle" id="dmmLA">A⎓</text></g>
+<circle cx="92" cy="186" r="27" fill="#1C2B4A" stroke="#5B6B86" stroke-width="1.5"/><circle cx="92" cy="186" r="19" fill="#24365C"/>
+<g id="dmmK" transform="rotate(0 92 186)"><rect x="89" y="162" width="6" height="22" rx="3" fill="#FFC93C"/></g>
+<g class="dmm-j"><circle cx="40" cy="226" r="7"/><circle cx="92" cy="226" r="7"/><circle cx="144" cy="226" r="7"/><text x="40" y="214" text-anchor="middle">10A</text><text x="92" y="214" text-anchor="middle">COM</text><text x="144" y="214" text-anchor="middle">VΩ</text></g>
+<path d="M92 226v14c0 14-10 18-10 30" class="dmm-lead"/><path id="dmmRL" d="M144 226v14c0 14 6 18 6 30" class="dmm-lead dmm-red"/>
+</svg>
+<div class="chips dmm-m" id="dmmM" role="group" aria-label="Función del multímetro"><button data-m="v" class="on" aria-pressed="true">Voltaje</button><button data-m="a" aria-pressed="false">Corriente</button></div>
+<figcaption id="dmmCap"></figcaption>
+</figure>
+<div class="lab-r">
 <div class="rhead"><small class="mut">Tu panel puede dar hasta <button type="button" class="gl" data-g="w" popovertarget="gp-w" aria-label="¿Qué es un watt (W)?" style="anchor-name:--g-w">?</button></small><span class="upd" id="updS" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Resultado actualizado</span></span></div><span class="sr" aria-live="polite" id="liveS"></span>
 <div class="big" id="bigP"></div>
 <div class="verdict" id="vrd"></div>
+</div>
+</div>
 <div class="eq">
 <div><small>Focos LED de 9 W encendidos</small><b id="eqL"></b></div>
 <div><small>Cargar un celular</small><b id="eqC"></b></div>
@@ -1002,7 +1066,7 @@ body{overflow-x:clip}
 
 <section id="proyecto"><div class="wrap">
 <h2><span class="sn">07</span>El proyecto</h2>
-<p class="lead">Photon Labs convierte el análisis de circuitos en una herramienta para dimensionar y cotizar sistemas solares, empezando por un aula escolar.</p>
+<p class="lead">Celda Norte convierte el análisis de circuitos en una herramienta para dimensionar y cotizar sistemas solares, empezando por un aula escolar.</p>
 <div class="flow"><span>Consumo</span><i>→</i><span>Paneles</span><i>→</i><span>Inversor</span><i>→</i><span>Baterías</span><i>→</i><span>Costos</span><i>→</i><span>PDF</span></div>
 <details class="more"><summary>Ver los 7 módulos de la solución</summary>
 <div class="grid" style="margin-top:14px">
@@ -1016,7 +1080,7 @@ body{overflow-x:clip}
 </div></details>
 <details class="more"><summary>Ver la ruta de 5 semanas y los entregables</summary>
 <ul class="tl" style="margin-top:14px">
-<li><small>Semana 1 · 2–6 nov</small><b>Ingreso a Photon Labs</b>Herramientas, repositorio y primera versión en GitHub Pages.</li>
+<li><small>Semana 1 · 2–6 nov</small><b>Arranque de Celda Norte</b>Herramientas, repositorio y primera versión en GitHub Pages.</li>
 <li><small>Semana 2 · 9–13 nov</small><b>Conocer al cliente</b>Inventario de cargas, potencia, horas y consumo.</li>
 <li><small>Semana 3 · 16–20 nov</small><b>Diseñar con componentes reales</b>Paneles, conexiones y catálogo con precios verificables.</li>
 <li><small>Semana 4 · 23–27 nov</small><b>Preparar la cotización</b>Inversor, baterías, costos, ahorros y recuperación.</li>
@@ -1041,7 +1105,7 @@ body{overflow-x:clip}
 <div class="fcol" role="navigation" aria-label="Datos y proyecto"><b>Datos</b><a href="#mediciones">Mediciones</a><a href="#fuentes">Fuentes y supuestos</a><a href="#proyecto">El proyecto</a><a href="https://github.com/Marcoauu/A01744009-Solar" target="_blank" rel="noopener">Repositorio en GitHub</a></div>
 <div class="fcol"><b>Créditos</b><span>Marco Uriarte · A01744009</span><span>TE1020 Análisis de Circuitos Eléctricos</span><span>Tec de Monterrey, Campus Sinaloa</span></div>
 </div>
-<div class="fbot"><span>Noviembre 2026 · Versión 12</span><span>Photon Labs S.A. de C.V. es una empresa ficticia de esta situación-problema.</span></div>
+<div class="fbot"><span>Noviembre 2026 · Versión 15</span><span>Celda Norte S.A. de C.V. es una empresa ficticia de esta situación-problema.</span></div>
 </div></footer>
 <div id="printSum" aria-hidden="true"></div>
 <div id="tip"></div>
@@ -1076,7 +1140,7 @@ $('cap').innerHTML=CAP[0];
   function F(w,z){return w+' '+(z*FS).toFixed(1)+'px "IBM Plex Mono",ui-monospace,monospace'}
   geo(false);
   var ph=[],ca=[],fl=[],el=[],acc=0,last=0,paused=false,vis=true,showLab=true,glow=0;
-  var cnt={ph:0,col:0,rec:0,pas:0},hist=[];
+  var cnt={ph:0,col:0,rec:0,pas:0},hist=[],ELS=0;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SUN=[[400,.10],[450,.14],[550,.20],[650,.20],[750,.12],[850,.10],[950,.07],[1300,.07]];
   function pickL(){if(FX.lam)return FX.lam;var r=Math.random(),a=0;for(var i=0;i<SUN.length;i++){a+=SUN[i][1];if(r<=a)return SUN[i][0]}return 650}
@@ -1126,6 +1190,7 @@ $('cap').innerHTML=CAP[0];
   function draw(){
     x.setTransform(sc,0,0,sc,0,0);x.clearRect(0,0,W,H);
     x.fillStyle='#071F4A';x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(220,233,251,.045)';x.lineWidth=1;x.beginPath();for(var gx=20;gx<W;gx+=20){x.moveTo(gx+.5,0);x.lineTo(gx+.5,H)}for(var gy=20;gy<H;gy+=20){x.moveTo(0,gy+.5);x.lineTo(W,gy+.5)}x.stroke();
     // capas
     var g=x.createLinearGradient(0,yN,0,yD0);g.addColorStop(0,'#3D8EF0');g.addColorStop(1,'#2C74D6');x.fillStyle=g;x.fillRect(CX0,yN,CX1-CX0,yD0-yN);
     g=x.createLinearGradient(0,yD0,0,yD1);g.addColorStop(0,'#2C74D6');g.addColorStop(.5,'#1E4FA0');g.addColorStop(1,'#123B86');x.fillStyle=g;x.fillRect(CX0,yD0,CX1-CX0,yD1-yD0);
@@ -1134,6 +1199,8 @@ $('cap').innerHTML=CAP[0];
     x.fillStyle='#0B2350';x.fillRect(CX0,yA,CX1-CX0,yN-yA);
     x.fillStyle='#B8C4D6';x.fillRect(CX0,yR,CX1-CX0,yR1-yR);
     fingers.forEach(function(f){x.fillStyle='#D5DEEA';x.fillRect(f-5,yF,10,yA-yF);x.fillRect(f-1.5,busY,3,yF-busY)});
+    function hatch(rx,ry,rw,rh){x.save();x.beginPath();x.rect(rx,ry,rw,rh);x.clip();x.strokeStyle='rgba(7,31,74,.38)';x.lineWidth=1;x.beginPath();for(var hh=-rh;hh<rw;hh+=5){x.moveTo(rx+hh,ry+rh);x.lineTo(rx+hh+rh,ry)}x.stroke();x.restore()}
+    hatch(CX0,yR,CX1-CX0,yR1-yR);fingers.forEach(function(f){hatch(f-5,yF,10,yA-yF)});
     x.strokeStyle='#D5DEEA';x.lineWidth=3;x.beginPath();x.moveTo(fingers[0],busY);x.lineTo(LX,busY);x.lineTo(LX,lampY-lampR);x.moveTo(LX,lampY+lampR);x.lineTo(LX,botY);x.lineTo(retX,botY);x.lineTo(retX,yR1);x.stroke();
     // límites zona de carga espacial
     x.setLineDash([4,4]);x.strokeStyle='rgba(255,201,60,.55)';x.lineWidth=1;x.beginPath();x.moveTo(CX0,yD0);x.lineTo(CX1,yD0);x.moveTo(CX0,yD1);x.lineTo(CX1,yD1);x.stroke();x.setLineDash([]);
@@ -1143,10 +1210,17 @@ $('cap').innerHTML=CAP[0];
     // campo E
     for(var j=0;j<2;j++){var ax=CX1-22;var ay=yD0+3+j*0;x.strokeStyle='#FFC93C';x.lineWidth=1.6;x.beginPath();x.moveTo(ax,yD0+4);x.lineTo(ax,yD1-6);x.moveTo(ax-4,yD1-11);x.lineTo(ax,yD1-5);x.lineTo(ax+4,yD1-11);x.stroke()}
     T('E',CX1-12,yDm+4,{c:'#FFC93C',f:F('600',12)});
+    // cotas de espesor (no proporcionales)
+    if(showLab&&!CMP){var dx=CX1+12;[[yN,yD0,'≈ 0.3 µm'],[yD0,yD1,'≈ 1 µm'],[yD1,yR,'≈ 180 µm']].forEach(function(d){x.strokeStyle='rgba(169,184,214,.6)';x.lineWidth=1;x.beginPath();x.moveTo(dx-4,d[0]+1.5);x.lineTo(dx,d[0]+1.5);x.lineTo(dx,d[1]-1.5);x.lineTo(dx-4,d[1]-1.5);x.stroke();T(d[2],dx+6,(d[0]+d[1])/2+4,{c:'#A9B8D6',f:F('500',10.5)})});
+      T('FIG. 03 · CORTE TRANSVERSAL · ESPESORES NO PROPORCIONALES',CX0,H-12,{c:'rgba(169,184,214,.6)',f:F('500',9.5)})}
     // lámpara (símbolo IEC) y brillo
     if(glow>0.02){var rg=x.createRadialGradient(LX,lampY,4,LX,lampY,lampR+46*glow);rg.addColorStop(0,'rgba(255,214,90,'+(0.85*glow)+')');rg.addColorStop(1,'rgba(255,201,60,0)');x.fillStyle=rg;x.beginPath();x.arc(LX,lampY,lampR+46*glow,0,7);x.fill()}
     x.fillStyle='rgba(255,201,60,'+(0.08+0.6*glow)+')';x.beginPath();x.arc(LX,lampY,lampR,0,7);x.fill();
     x.strokeStyle='#D5DEEA';x.lineWidth=2;x.beginPath();x.arc(LX,lampY,lampR,0,7);var o=lampR*0.707;x.moveTo(LX-o,lampY-o);x.lineTo(LX+o,lampY+o);x.moveTo(LX+o,lampY-o);x.lineTo(LX-o,lampY+o);x.stroke();
+    // amperímetro en serie
+    var amY=CMP?330:318;x.fillStyle='#071F4A';x.beginPath();x.arc(LX,amY,15,0,7);x.fill();x.strokeStyle='#D5DEEA';x.lineWidth=2;x.beginPath();x.arc(LX,amY,15,0,7);x.stroke();
+    T('A',LX,amY+5,{c:'#DCE9FB',a:'center',f:F('600',13)});
+    if(showLab&&!CMP){T(ELS.toFixed(0)+' e⁻/s',LX+21,amY+4,{c:'#FFC93C',f:F('600',11)});T('corriente',LX+21,amY+17,{c:'#A9B8D6',f:F('500',9.5)})}
     // fotones
     ph.forEach(function(p){var n=Math.hypot(p.vx,p.vy),ux=p.vx/n,uy=p.vy/n,nx=-uy,ny=ux;x.strokeStyle=p.c;x.globalAlpha=p.out?0.45:1;x.lineWidth=1.8;x.beginPath();
       for(var s=0;s<=26;s+=1.5){var off=Math.sin((s+p.y)*0.6)*3.2*(1-s/30);var px=p.x-ux*s+nx*off,py=p.y-uy*s*(p.out?-1:1)+ny*off;s?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.globalAlpha=1});
@@ -1172,7 +1246,7 @@ $('cap').innerHTML=CAP[0];
   window.plFxDraw=draw;
   function stats(){var now=performance.now();hist.push([now,cnt.ph,cnt.col,cnt.rec]);while(hist.length&&now-hist[0][0]>4000)hist.shift();
     var a=hist[0],b=hist[hist.length-1],dtS=Math.max(.5,(b[0]-a[0])/1000);
-    var phs=(b[1]-a[1])/dtS,els=(b[2]-a[2])/dtS,rec=b[3]-a[3],coll=b[2]-a[2],tot=coll+rec;
+    var phs=(b[1]-a[1])/dtS,els=(b[2]-a[2])/dtS;ELS=els;var rec=b[3]-a[3],coll=b[2]-a[2],tot=coll+rec;
     $('fxPh').textContent=phs.toFixed(1);$('fxEl').textContent=els.toFixed(1);$('fxRec').textContent=String(rec);
     $('fxCol').textContent=tot?Math.round(coll/tot*100)+'%':'—'}
   function frame(t){if(!last)last=t;var dt=Math.min(3,(t-last)/16.67);last=t;if(!paused&&vis){update(dt);draw()}requestAnimationFrame(frame)}
@@ -1217,31 +1291,72 @@ function el(t,a,par){var e=document.createElementNS(NS,t);for(var k in a)e.setAt
 var tip=$('tip');
 function hov(e,txt){e.addEventListener('mousemove',function(ev){tip.style.display='block';tip.textContent=txt;tip.style.left=ev.clientX+12+'px';tip.style.top=ev.clientY+12+'px'});e.addEventListener('mouseleave',function(){tip.style.display='none'})}
 
-var SKY=[[0,'#3D8EF0','#CFE5FF'],[0.53,'#7FA9DA','#E1EBF6'],[1,'#8E9AAE','#CBD3DE']];
 function hx(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
 function mix(a,b,t){a=hx(a);b=hx(b);return'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
-function skyAt(c,k){for(var i=0;i<SKY.length-1;i++){var A=SKY[i],B=SKY[i+1];if(c<=B[0])return mix(A[k],B[k],(c-A[0])/(B[0]-A[0]))}return SKY[2][k]}
+var DMM='v',MED={perp:19.61,arriba:19.26,abajo:9.08};
+var P0=[330,160],RP=150;
+var NARROW=window.matchMedia('(max-width:560px)');if(NARROW.addEventListener)NARROW.addEventListener('change',function(){draw()});
+function polar(r,deg){var a=deg*Math.PI/180;return[P0[0]+r*Math.cos(a),P0[1]+r*Math.sin(a)]}
 function scene(G,Ge,ang){
-  var c=Math.min(1,Math.max(0,(1000-G)/750));
-  $('sk1').setAttribute('stop-color',skyAt(c,1));$('sk2').setAttribute('stop-color',skyAt(c,2));
-  var e=+$('el').value*Math.PI/180,px=270,py=104,cx=px-92*Math.cos(e),cy=py-92*Math.sin(e);
-  cx=Math.max(26,cx);cy=Math.max(22,cy);
-  var vis=1-0.75*c;
-  $('sun').setAttribute('transform','translate('+cx.toFixed(1)+','+cy.toFixed(1)+')');$('sun').style.opacity=(0.35+0.65*vis).toFixed(2);
-  $('sunGlow').style.opacity=(1-c).toFixed(2);
-  var cl=[[.15,.45],[.4,.7],[.65,.95]];
-  ['c1','c2','c3'].forEach(function(k,i){var o=Math.min(1,Math.max(0,(c-cl[i][0])/(cl[i][1]-cl[i][0])));var g=document.querySelector('#clouds .'+k);g.style.opacity=o.toFixed(2);g.style.fill=mix('#FFFFFF','#E3E8EF',c)});
-  var rot=modo==='perp'?-(90-$('el').value):modo==='arriba'?0:modo==='abajo'?180:-(+ang);
-  $('panel').setAttribute('transform','translate('+px+','+py+') rotate('+rot+')');
-  var lit=Math.min(1,Ge/1000);$('pcells').style.fill=mix('#1B4F9C','#4F9BFF',lit);
-  var r=$('rays');r.innerHTML='';var ro=(ang>=90?0.18:0.85)*(1-0.85*c);
-  if(ro>0.03){for(var i=-1;i<=1;i++){var tx=px+i*34*Math.cos(rot*Math.PI/180),ty=py+i*34*Math.sin(rot*Math.PI/180);
-    el('line',{x1:cx+i*6,y1:cy-i*4,x2:tx,y2:ty,stroke:'url(#rayG)','stroke-width':3,'stroke-linecap':'round',opacity:ro.toFixed(2)},r)}}
-  var dia=G>=800?'Soleado':G>=450?'Medio nublado':'Nublado';
-  $('badgeT').textContent=dia+' · '+G+' W/m²';try{var bw=$('badgeT').getComputedTextLength()+26;$('badgeR').setAttribute('width',bw.toFixed(0));$('badgeT').setAttribute('x',(bw/2).toFixed(0))}catch(x){}
-  var pos=modo==='perp'?'de frente al sol':modo==='arriba'?'acostado':modo==='abajo'?'boca abajo':'inclinado '+ang+'°';
-  $('scn').setAttribute('aria-label','Escena: '+dia.toLowerCase()+', panel '+pos);
+  $('scn').setAttribute('viewBox',NARROW.matches?'150 0 404 272':'0 0 560 272');
+  var c=Math.min(1,Math.max(0,(1000-G)/750)),e=+$('el').value,er=e*Math.PI/180;
+  var S=polar(RP,180+e);
+  // transportador de elevación
+  var a=$('scArc');a.innerHTML='';
+  el('path',{d:'M'+(P0[0]-RP)+' '+P0[1]+'A'+RP+' '+RP+' 0 0 1 '+P0[0]+' '+(P0[1]-RP),'class':'sc-prot'},a);
+  for(var d=0;d<=90;d+=10){var q=polar(RP-4,180+d),w=polar(RP+(d%30?3:6),180+d);el('line',{x1:q[0],y1:q[1],x2:w[0],y2:w[1],'class':'sc-tick'},a);
+    if(d%30===0){var t=polar(RP+16,180+d);el('text',{x:t[0],y:t[1]+4,'text-anchor':'middle','class':'tsm'},a).textContent=d+'°'}}
+  var ea=polar(42,180),eb=polar(42,180+e);el('path',{d:'M'+ea[0]+' '+ea[1]+'A42 42 0 0 1 '+eb[0]+' '+eb[1],'class':'sc-sd'},a);
+  el('line',{x1:P0[0],y1:P0[1],x2:S[0],y2:S[1],'class':'sc-sd','stroke-opacity':.55},a);
+  $('sun').setAttribute('transform','translate('+S[0].toFixed(1)+','+S[1].toFixed(1)+')');$('sun').style.opacity=(1-.55*c).toFixed(2);
+  var al=polar(RP-30,180+Math.max(8,e-9));$('scAl').setAttribute('x',al[0].toFixed(1));$('scAl').setAttribute('y',al[1].toFixed(1));$('scAl').textContent='α = '+e+'°';
+  // nubes alrededor del sol
+  [[-46,10,.15,.45],[-14,22,.4,.7],[14,4,.65,.95]].forEach(function(k,i){var g=$('cl'+(i+1)),o=Math.min(1,Math.max(0,(c-k[2])/(k[3]-k[2])));
+    g.setAttribute('transform','translate('+(S[0]+k[0]).toFixed(1)+','+(S[1]+k[1]).toFixed(1)+')');g.style.opacity=o.toFixed(2)});
+  // inclinación del panel
+  var rot=modo==='arriba'?0:modo==='abajo'?180:-(90-e)+(modo==='perp'?0:ang);
+  $('panel').setAttribute('transform','translate('+P0[0]+','+P0[1]+') rotate('+rot+')');
+  var rr=rot*Math.PI/180,n=[Math.sin(rr),-Math.cos(rr)],sd=[-Math.cos(er),-Math.sin(er)];
+  var cs=n[0]*sd[0]+n[1]*sd[1],th=Math.round(Math.acos(Math.max(-1,Math.min(1,cs)))*180/Math.PI);
+  var W=function(x,y){return[P0[0]+x*Math.cos(rr)-y*Math.sin(rr),P0[1]+x*Math.sin(rr)+y*Math.cos(rr)]};
+  $('pcells').style.fill=mix('#1B4F9C','#4F9BFF',Math.min(1,Ge/1000));
+  // rayos paralelos
+  var r=$('rays');r.innerHTML='';var nr=G>=800?4:G>=450?3:2,off=th>=90,vis=1-.6*c;
+  [-46,-16,16,46].slice(0,4).forEach(function(o,i){if(nr===3&&i===3||nr===2&&(i===0||i===3))return;
+    var p=W(o,off?5:-5),L=108;el('line',{x1:(p[0]+sd[0]*L).toFixed(1),y1:(p[1]+sd[1]*L).toFixed(1),x2:(p[0]+sd[0]*6).toFixed(1),y2:(p[1]+sd[1]*6).toFixed(1),'class':'sc-ray'+(off?' off':''),'marker-end':'url(#scAr)',opacity:vis.toFixed(2)},r)});
+  // normal y ángulo θ
+  var g=$('scN');g.innerHTML='';var ne=[P0[0]+n[0]*80,P0[1]+n[1]*80];
+  el('line',{x1:P0[0]+n[0]*8,y1:P0[1]+n[1]*8,x2:ne[0],y2:ne[1],'class':'sc-n','marker-end':'url(#scAn)'},g);
+  el('text',{x:(ne[0]+n[0]*12).toFixed(1),y:(ne[1]+n[1]*12+4).toFixed(1),'text-anchor':'middle','class':'tsm'},g).textContent='n̂';
+  var h=$('scTh');h.innerHTML='';var a1=Math.atan2(n[1],n[0]),a2=Math.atan2(sd[1],sd[0]),dA=a2-a1;while(dA>Math.PI)dA-=2*Math.PI;while(dA<-Math.PI)dA+=2*Math.PI;
+  if(th>2){var R1=30,p1=[P0[0]+R1*Math.cos(a1),P0[1]+R1*Math.sin(a1)],p2=[P0[0]+R1*Math.cos(a2),P0[1]+R1*Math.sin(a2)];
+    el('path',{d:'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'A'+R1+' '+R1+' 0 0 '+(dA>0?1:0)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1),'class':'sc-th'},h)}
+  var bm=a1+dA/2,bx=P0[0]+62*Math.cos(bm),by=P0[1]+62*Math.sin(bm);if(th<=2){bx=ne[0]+44;by=ne[1]}
+  var bb=el('g',{'class':'sc-thb',transform:'translate('+bx.toFixed(1)+','+by.toFixed(1)+')'},h);el('rect',{x:-34,y:-11,width:68,height:21,rx:5},bb);el('text',{x:0,y:4,'text-anchor':'middle'},bb).textContent='θ = '+th+'°';
+  // etiqueta del panel
+  var e1=W(64,0),e2=W(-64,0),pe=e1[0]>e2[0]?e1:e2;$('scLp').setAttribute('d','M'+pe[0].toFixed(1)+' '+pe[1].toFixed(1)+'L430 44H440');$('scLt').setAttribute('x',546);$('scLt').setAttribute('y',48);
+  // lecturas
+  var dia=G>=800?'Soleado':G>=450?'Medio nublado':'Nublado',cv=Math.max(0,cs);
+  $('roH').textContent=dia;$('roG').textContent=G+' W/m²';$('roC').textContent=cv.toFixed(2);$('roE').textContent=Math.round(Ge)+' W/m²';
+  var pos=modo==='perp'?'de frente al sol':modo==='arriba'?'acostado':modo==='abajo'?'boca abajo':'inclinado';
+  $('scn').setAttribute('aria-label','Dibujo técnico: '+dia.toLowerCase()+', sol a '+e+' grados sobre el horizonte, panel '+pos+', ángulo con el sol de '+th+' grados; recibe '+Math.round(Ge)+' W/m².');
 }
+var SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg','-':'g',' ':''};
+var SR={a:[3,0,16,4.5],b:[17.5,2.5,4.5,16],c:[17.5,21.5,4.5,16],d:[3,35.5,16,4.5],e:[0,21.5,4.5,16],f:[0,2.5,4.5,16],g:[3,17.8,16,4.5]};
+function lcd(str){var g=$('dmmD');g.innerHTML='';var ch=[],dp=-1;for(var i=0;i<str.length;i++){if(str[i]==='.')dp=ch.length-1;else ch.push(str[i])}
+  while(ch.length<4){ch.unshift(' ');if(dp>=0)dp++}
+  ch.forEach(function(c,k){var d=el('g',{transform:'translate('+(k*29)+',0) skewX(-6)'},g);
+    'abcdefg'.split('').forEach(function(sg){var q=SR[sg];el('rect',{x:q[0],y:q[1],width:q[2],height:q[3],rx:1.6,fill:SEG[c]&&SEG[c].indexOf(sg)>=0?'#1B241B':'rgba(27,36,27,.07)'},d)});
+    el('circle',{cx:25.5,cy:38,r:2.3,fill:k===dp?'#1B241B':'rgba(27,36,27,.07)'},d)})}
+function meter(V,I,ok){var A=DMM==='a',v=A?I:V,u=A?'A':'V';if(A&&v<1){v*=1000;u='mA'}
+  var t=v>=1000?'OL':v>=100?v.toFixed(1):v>=10?v.toFixed(2):v.toFixed(3);lcd(t==='OL'?' 0.L':t);
+  $('dmmU').textContent=u;$('dmmQ').textContent=A?'Isc':'Voc';
+  $('dmmK').style.transform='rotate('+(A?52:0)+'deg)';$('dmmLV').classList.toggle('on',!A);$('dmmLA').classList.toggle('on',A);
+  $('dmmRL').setAttribute('d',A?'M40 226v14c0 14-4 18-4 30':'M144 226v14c0 14 6 18 6 30');
+  $('dmm').setAttribute('aria-label','Multímetro en '+(A?'corriente':'voltaje')+' de corriente directa: '+t+' '+(u==='mA'?'miliamperes':u==='A'?'amperes':'volts'));
+  var m=MED[modo];
+  $('dmmCap').innerHTML=A?'Corriente en corto: la punta roja va al conector de <b>10 A</b>, como en la Fig. 7.':(m?'En el jardín medimos <b>'+m.toFixed(2)+' V</b> en esta posición. El modelo da '+V.toFixed(2)+' V.':'Voltaje sin carga: punta roja en VΩ y negra en COM, como en la Fig. 6.')}
+document.querySelectorAll('#dmmM button').forEach(function(b){b.onclick=function(){DMM=b.dataset.m;document.querySelectorAll('#dmmM button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()}});
 function draw(){
   var p=P(),ang=+$('ang').value,G=+$('G').value,T=+$('T').value,R=+$('R').value;
   document.querySelectorAll('.pre button').forEach(function(b){b.classList.toggle('on',b.dataset.p===modo)});
@@ -1249,7 +1364,7 @@ function draw(){
   var Ge=luz(ang,G,p.alb),lam=+$('lam').value,fac=lam===0?1:(lam>1107?0:lam/900),m=modelo(Math.max(Ge*fac,1e-9),T,p);
   FX.rate=Ge/1000;FX.lam=lam;FX.ok=fac>0;FX.load=Math.min(1,1/(1+R/8));
   $('kE').textContent=lam===0?'0.5–3.5 eV':f(1240/lam,2)+' eV';$('kOk').textContent=fac>0?(lam===0?'Sí, la mayoría':'Sí'):'No';
-  scene(G,Ge,ang);
+  scene(G,Ge,ang);meter(fac>0?m.Voc:0,fac>0?m.Isc:0);
   $('arr').textContent='Tu panel: '+(p.S*p.Pa)+' celdas ('+p.S+' en serie × '+p.Pa+' en paralelo)';
 
   (function(){var sv=$('lad');sv.innerHTML='';var Y=function(e){return 150-e/4*135};
@@ -1497,14 +1612,14 @@ function quote(){
 var Q={};
 function texto(){
   if(!R.dia)return 'Dimensiona un sistema solar con datos reales: '+URL_SITIO;
-  return 'Estimación solar (Photon Labs):\n• Ciudad: '+R.ciu+'\n• Consumo: '+nf(R.dia,1)+' kWh/día'+(R.mode==='eq'?' (levantamiento de cargas)':' (recibo de CFE)')+'\n• Sistema: '+R.n+' módulos de '+R.pw+' W ('+nf(R.kw,2)+' kW)\n• Cubre ≈ '+Math.round(R.cubre*100)+'% del consumo'+(R.evDay?'\n• Incluye auto eléctrico: '+nf(R.evDay,1)+' kWh/día':'')+($('batOn').checked?'\n• Respaldo: '+BATN+' batería'+(BATN>1?'s':'')+' de 20 kWh':'')+(R.ahY?'\n• Ahorro anual de hasta ≈ '+money(R.ahY):'')+(Q.ok?'\n• Inversión: '+money(Q.tot)+(Q.roi?' · retorno en '+nf(Q.roi,1)+' años':''):'')+'\nCalcula el tuyo: '+URL_SITIO+'#calculadora';
+  return 'Estimación solar (Celda Norte):\n• Ciudad: '+R.ciu+'\n• Consumo: '+nf(R.dia,1)+' kWh/día'+(R.mode==='eq'?' (levantamiento de cargas)':' (recibo de CFE)')+'\n• Sistema: '+R.n+' módulos de '+R.pw+' W ('+nf(R.kw,2)+' kW)\n• Cubre ≈ '+Math.round(R.cubre*100)+'% del consumo'+(R.evDay?'\n• Incluye auto eléctrico: '+nf(R.evDay,1)+' kWh/día':'')+($('batOn').checked?'\n• Respaldo: '+BATN+' batería'+(BATN>1?'s':'')+' de 20 kWh':'')+(R.ahY?'\n• Ahorro anual de hasta ≈ '+money(R.ahY):'')+(Q.ok?'\n• Inversión: '+money(Q.tot)+(Q.roi?' · retorno en '+nf(Q.roi,1)+' años':''):'')+'\nCalcula el tuyo: '+URL_SITIO+'#calculadora';
 }
 $('bWa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(texto()),'_blank','noopener')};
 $('bCp').onclick=function(){var t=texto(),done=function(){$('bCpT').textContent='¡Copiado!';setTimeout(function(){$('bCpT').textContent='Copiar resultado'},1800)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('Copia el texto:',t)})}else{prompt('Copia el texto:',t)}};
 $('bPdf').onclick=function(){
   var now=new Date(),d=now.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),pad=function(v){return ('0'+v).slice(-2)};
-  var folio='PL-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes());
+  var folio='CN-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes());
   var P=Q.P||curP(),tem=R.tem==='a'?'promedio anual':TN[R.tem].toLowerCase();
   var kpi=function(l,v){return '<div><span>'+l+'</span><b>'+v+'</b></div>'};
   var cons=R.mode==='eq'?
@@ -1519,7 +1634,7 @@ $('bPdf').onclick=function(){
     '<tfoot><tr><td colspan="4">Inversión total (MXN, IVA incluido)</td><td class="r">'+(Q.ok?money2(Q.tot):'Por cotizar')+'</td></tr></tfoot></table>'+
     (Q.pend.length?'<p class="pn"><b>Falta cotizar:</b> '+Q.pend.join(', ')+'. El total no lo incluye.</p>':'')+
     (Q.full&&Q.sob>0?'<p class="pn">SYSCOM vende este módulo solo por pallet de '+P.pz+' piezas: se instalan '+R.n+' y quedan '+Q.sob+' en reserva para ampliaciones u otras aulas.</p>':'');
-  var h='<header class="pH"><div><b class="pB">Photon Labs</b><span>Ingeniería fotovoltaica · Culiacán, Sinaloa</span></div><div class="pM"><span>Folio '+folio+'</span><span>'+d+'</span></div></header>'+
+  var h='<header class="pH"><div><b class="pB">Celda Norte</b><span>Ingeniería fotovoltaica · Culiacán, Sinaloa</span></div><div class="pM"><span>Folio '+folio+'</span><span>'+d+'</span></div></header>'+
    '<h1>Propuesta técnica-económica preliminar</h1><p class="pSub">Sistema fotovoltaico interconectado · '+R.ciu+'</p>'+
    '<div class="pK">'+kpi('Sistema',nf(R.kw,2)+' kW')+kpi('Módulos',R.n+' × '+R.pw+' W')+kpi('Cobertura','≈ '+Math.round(R.cubre*100)+'%')+kpi('Inversión',Q.ok?money(Q.tot):'Por cotizar')+kpi('Ahorro anual',R.ahY?money(R.ahY):'—')+kpi('Retorno',Q.roi?nf(Q.roi,1)+' años':'—')+'</div>'+
    '<h2><span>01</span>Resumen ejecutivo</h2><p>Para cubrir cerca del '+Math.round(R.cubre*100)+'% de un consumo promedio de '+nf(R.dia,1)+' kWh/día en '+R.ciu+' se propone un sistema de <b>'+nf(R.kw,2)+' kW</b> con <b>'+R.n+' módulos '+P.nm+' de '+P.w+' W</b> y <b>'+Q.A.nInv+' '+(Q.k==='gw'?'inversor'+(Q.A.nInv>1?'es':'')+' '+Q.inv.nm:'microinversor'+(Q.A.nInv>1?'es':'')+' '+Q.inv.nm)+'</b>'+($('batOn').checked?', con '+BATN+' batería'+(BATN>1?'s':'')+' de respaldo':'')+'. Producción estimada: <b>'+nf(R.mes,0)+' kWh/mes</b>'+(Q.ok&&R.ahY?'. Inversión de '+money(Q.tot)+' con retorno simple estimado de '+nf(Q.roi,1)+' años':'')+'.</p>'+
